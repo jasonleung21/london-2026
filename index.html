@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="boarding">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>London in December · 倫敦十二月之旅</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎫</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="font-link" rel="stylesheet" href="">
+<style>
+/* ===== THEMES START（由 tools/sync-themes.mjs 從 assets/themes/themes.css 同步，不要直接改這段） ===== */
+/* =========================================================
+   trip-guide 風格系統（7 種）
+   用法：<html data-theme="picturebook">，換風格只要改這個值
+   picturebook 日系繪本｜tropical 熱帶活潑｜scrapbook 手帳剪貼簿
+   boarding 復古登機證｜glass 液態玻璃｜magazine 雜誌編輯｜poem 拾光成詩
+   這份是母版：改完執行 node tools/sync-themes.mjs，
+   會把內容同步進各版本 index.html 的 THEMES 區塊
+   ========================================================= */
+
+/* ---------- 共用變數（每種風格覆寫） ---------- */
+:root{
+  --bg:#FFFCF6; --paper:#FFFFFF; --ink:#3E3A39; --muted:#6B6563; --line:#E8DCCB;
+  --c1:#F2A497; --c2:#F6D27A; --c3:#A8D3E6; --c4:#B9DAA5;
+  --c1-ink:#9A3E2E; --c3-ink:#2F6F8C; --c4-ink:#3F6E2C;
+  --on-c1:#3E3A39; --alert:#C8553D;
+  --bw:3px; --bc:#3E3A39; --radius:22px; --radius-s:14px;
+  --shadow:none; --shadow-lift:none;
+  --font-body:"Huninn",-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
+  --font-head:var(--font-body);
+  --font-mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --hero-bg:var(--bg);
+}
+
+/* 🎨 日系繪本：和紙白、墨灰粗框、大圓角、平塗 */
+[data-theme="picturebook"]{
+  --alert:#C8553D;
+  --bg:#FFFCF6; --paper:#FFFFFF; --ink:#3E3A39; --muted:#6B6563; --line:#E8DCCB;
+  --c1:#F2A497; --c2:#F6D27A; --c3:#A8D3E6; --c4:#B9DAA5;
+  --c1-ink:#9A3E2E; --c3-ink:#2F6F8C; --c4-ink:#3F6E2C; --on-c1:#3E3A39;
+  --bw:3px; --bc:#3E3A39; --radius:22px; --radius-s:14px;
+  --shadow:4px 4px 0 #3E3A39; --shadow-lift:6px 6px 0 #3E3A39;
+  --font-body:"Huninn",-apple-system,"PingFang TC",sans-serif;
+  --hero-bg:#FFF3D6;
+}
+
+/* 🌴 熱帶活潑：芒果橘、廟綠、辣椒紅（曼谷團原版） */
+[data-theme="tropical"]{
+  --alert:#E0452B;
+  --bg:#FFF8EC; --paper:#FFFFFF; --ink:#2B1B0E; --muted:#7A6450; --line:#F1E3CC;
+  --c1:#FF8A1F; --c2:#F5B700; --c3:#2F7DD1; --c4:#1F7A5C;
+  --c1-ink:#A4520A; --c3-ink:#2F7DD1; --c4-ink:#1F7A5C; --on-c1:#FFFFFF;
+  --bw:0px; --bc:transparent; --radius:18px; --radius-s:12px;
+  --shadow:0 4px 14px rgba(120,70,10,.08); --shadow-lift:0 8px 22px rgba(120,70,10,.14);
+  --font-body:"Chiron GoRound TC",-apple-system,"PingFang TC",sans-serif;
+  --hero-bg:linear-gradient(135deg,#FF8A1F,#F5B700);
+}
+
+/* 📒 手帳剪貼簿：方格紙、紙膠帶、微歪的卡片 */
+[data-theme="scrapbook"]{
+  --alert:#B9503F;
+  --bg:#F7F1E6; --paper:#FFFEFA; --ink:#4A3F35; --muted:#7D6E60; --line:#E6DACB;
+  --c1:#E89A8B; --c2:#EBC868; --c3:#9CC3D5; --c4:#A9C79A;
+  --c1-ink:#9C4A3B; --c3-ink:#3D6E85; --c4-ink:#4C6E3D; --on-c1:#4A3F35;
+  --bw:1.5px; --bc:#CDBFAE; --radius:6px; --radius-s:6px;
+  --shadow:0 2px 0 rgba(74,63,53,.08),0 6px 14px rgba(74,63,53,.10); --shadow-lift:0 10px 22px rgba(74,63,53,.16);
+  --font-body:"LXGW WenKai TC",-apple-system,"PingFang TC",serif;
+  --hero-bg:#F7F1E6;
+}
+
+/* 🎫 復古登機證：奶油紙、海軍藍、票根與打孔線 */
+[data-theme="boarding"]{
+  --alert:#C8553D;
+  --bg:#F3EBDD; --paper:#FFFBF2; --ink:#1F2A44; --muted:#5E6577; --line:#D9CDB8;
+  --c1:#C8553D; --c2:#E9B44C; --c3:#1F2A44; --c4:#4F7C6B;
+  --c1-ink:#A23F2A; --c3-ink:#1F2A44; --c4-ink:#35594B; --on-c1:#FFFBF2;
+  --bw:1.5px; --bc:#1F2A44; --radius:10px; --radius-s:8px;
+  --shadow:0 1px 0 rgba(31,42,68,.12); --shadow-lift:0 6px 16px rgba(31,42,68,.14);
+  --font-body:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;
+  --font-head:"Noto Serif TC","Songti TC",serif;
+  --font-mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --hero-bg:#1F2A44;
+}
+
+/* 🫧 液態玻璃：半透明毛玻璃卡片，底下是風景照或漸層 */
+[data-theme="glass"]{
+  --alert:#D94A3A;
+  --bg:#DCE7F2; --paper:rgba(255,255,255,.55); --ink:#14202E; --muted:#3E4E60; --line:rgba(20,32,46,.12);
+  --c1:#3A7BD5; --c2:#F2B84B; --c3:#59B6C7; --c4:#6BBF8A;
+  --c1-ink:#1E5BAE; --c3-ink:#1F6E7C; --c4-ink:#2D7A4C; --on-c1:#FFFFFF;
+  --bw:1px; --bc:rgba(255,255,255,.7); --radius:26px; --radius-s:16px;
+  --shadow:0 8px 30px rgba(20,32,46,.12),inset 0 1px 0 rgba(255,255,255,.8); --shadow-lift:0 14px 40px rgba(20,32,46,.18),inset 0 1px 0 rgba(255,255,255,.9);
+  --font-body:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;
+  --hero-bg:transparent;
+}
+
+/* 📰 雜誌編輯：大字標題、細線、留白、黑白加一個重點色 */
+[data-theme="magazine"]{
+  --alert:#B5452E;
+  --bg:#FAF8F4; --paper:#FFFFFF; --ink:#151515; --muted:#6A6A6A; --line:#DEDAD2;
+  --c1:#B5452E; --c2:#C9A227; --c3:#2E5E7E; --c4:#5B7A4A;
+  --c1-ink:#B5452E; --c3-ink:#2E5E7E; --c4-ink:#4C6A3C; --on-c1:#FFFFFF;
+  --bw:1px; --bc:#151515; --radius:0px; --radius-s:0px;
+  --shadow:none; --shadow-lift:none;
+  --font-body:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;
+  --font-head:"Noto Serif TC","Songti TC",serif;
+  --hero-bg:#FAF8F4;
+}
+
+/* 🌅 拾光成詩：米白紙纖維、Risograph 顆粒、復古幾何插畫、纖細襯線英文標題 */
+[data-theme="poem"]{
+  --alert:#C4472F;
+  --bg:#F4EEE2; --paper:#FBF7EF; --ink:#2B2723; --muted:#6B6258; --line:#DCD1C0;
+  --c1:#E0674A; --c2:#E9B44A; --c3:#3D7F8C; --c4:#9DB08A;
+  --c1-ink:#A6432B; --c3-ink:#2C6370; --c4-ink:#4C6A3C; --on-c1:#2B2723;
+  --bw:1px; --bc:#2B2723; --radius:2px; --radius-s:2px;
+  --shadow:none; --shadow-lift:none;
+  --font-body:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;
+  --font-head:"Bodoni Moda","Noto Serif TC","Songti TC",serif;
+  --hero-bg:transparent;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .15 0 0 0 0 .13 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fiber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .36 0 0 0 .14 -.03'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 共用元件（所有風格共用的骨架） ---------- */
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body)}
+h1,h2,h3,.head-font{font-family:var(--font-head)}
+.card{background:var(--paper);border:var(--bw) solid var(--bc);border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{border-radius:var(--radius-s)}
+.pill{border-radius:99px}
+.mono{font-family:var(--font-mono)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px solid currentColor;line-height:1.5;vertical-align:2px}
+.tag.walk{color:var(--c4-ink);background:color-mix(in srgb,var(--c4) 28%,var(--paper))}
+.tag.train{color:var(--c3-ink);background:color-mix(in srgb,var(--c3) 28%,var(--paper))}
+.tag.bus{color:#7A5A00;background:color-mix(in srgb,var(--c2) 35%,var(--paper))}
+.tag.car{color:var(--c1-ink);background:color-mix(in srgb,var(--c1) 28%,var(--paper))}
+.tag.flight{color:var(--ink);background:color-mix(in srgb,var(--line) 60%,var(--paper))}
+.tag.must{color:var(--on-c1);background:var(--c1);border-color:var(--c1)}
+
+/* 📖 景點故事（底部滑出的卡片內容） */
+.story-btn{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:13.5px;font-weight:700;color:var(--c1-ink);background:color-mix(in srgb,var(--c1) 14%,var(--paper));border:1.5px solid color-mix(in srgb,var(--c1) 55%,var(--paper));border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer}
+.story{padding-top:4px}
+.story-kicker{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--c1-ink)}
+.story h3{font-size:22px;margin:2px 44px 6px 0;line-height:1.3}
+.story-lead{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 12px;padding-left:10px;border-left:3px solid var(--c2)}
+.story figure{margin:0 0 12px}
+.story img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:var(--radius-s);background:var(--line)}
+.story figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.story p{margin:0 0 10px;font-size:15.5px;line-height:1.75}
+.story h4{font-size:16px;margin:16px 0 6px}
+.story-see{margin:0;padding-left:22px;display:grid;gap:4px;font-size:15.5px}
+.story-meta{font-size:14.5px;color:var(--muted)}
+.story-fact{background:color-mix(in srgb,var(--c3) 18%,var(--paper));border-radius:var(--radius-s);padding:12px 14px;font-size:14.5px;margin:14px 0}
+.story-src{font-size:13px;color:var(--muted)}
+.story-src a{color:var(--c3-ink)}
+.story-nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.story-nav .btn{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;text-align:center;line-height:26px}
+[data-theme="poem"] .story h3{font-weight:500}
+[data-theme="poem"] .story-kicker{font-family:var(--font-head);font-style:italic;font-weight:400;letter-spacing:2px}
+
+/* 插圖：線條吃 --ink，填色吃 --c1～--c4，各風格自動變色 */
+.ill .k{stroke:var(--ink);stroke-width:calc(var(--bw) + 1px);stroke-linejoin:round;stroke-linecap:round;fill:none}
+.ill .f1{fill:var(--c1)} .ill .f2{fill:var(--c2)} .ill .f3{fill:var(--c3)} .ill .f4{fill:var(--c4)}
+.ill .fp{fill:var(--paper)} .ill .fi{fill:var(--ink)}
+[data-theme="tropical"] .ill .k,[data-theme="glass"] .ill .k{stroke-width:0}
+[data-theme="magazine"] .ill .k{stroke-width:1.2px}
+[data-theme="magazine"] .ill .f1,[data-theme="magazine"] .ill .f2,[data-theme="magazine"] .ill .f3,[data-theme="magazine"] .ill .f4{fill:none}
+[data-theme="magazine"] .ill .sun{fill:var(--c1)}
+[data-theme="poem"] .ill .k{stroke-width:0}
+[data-theme="poem"] .ill .f1,[data-theme="poem"] .ill .f2,[data-theme="poem"] .ill .f3,[data-theme="poem"] .ill .f4,[data-theme="poem"] .ill .fi{mix-blend-mode:multiply}
+
+/* 動畫：插圖輕輕動、切換日期彈一下 */
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes drift{50%{transform:translateX(10px)}}
+@keyframes ride{0%{transform:translateX(-30px)}100%{transform:translateX(30px)}}
+@keyframes twinkle{50%{opacity:.35}}
+@keyframes boing{0%{transform:scale(.96) translateY(6px);opacity:.2}60%{transform:scale(1.02) translateY(-2px);opacity:1}100%{transform:none}}
+.ill .bob{animation:bob 3.2s ease-in-out infinite}
+.ill .drift{animation:drift 7s ease-in-out infinite}
+.ill .ride{animation:ride 6s ease-in-out infinite alternate}
+.ill .twinkle{animation:twinkle 2.4s ease-in-out infinite}
+.boing{animation:boing .45s cubic-bezier(.3,1.4,.5,1)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+
+/* ---------- 各風格的裝飾 ---------- */
+
+/* 🎨 繪本：硬陰影、粗框按鈕 */
+[data-theme="picturebook"] .btn,[data-theme="picturebook"] .day-chip{border:var(--bw) solid var(--bc)}
+[data-theme="picturebook"] .day-chip.on{box-shadow:3px 3px 0 var(--bc)}
+[data-theme="picturebook"] .hero{border-bottom:var(--bw) solid var(--bc)}
+
+/* 🌴 熱帶：漸層頁首、白字 */
+[data-theme="tropical"] .hero{color:#fff;border-radius:0 0 28px 28px}
+[data-theme="tropical"] .hero .sub,[data-theme="tropical"] .hero .stat span{color:rgba(255,255,255,.92)}
+[data-theme="tropical"] .hero .stat b{color:#fff}
+[data-theme="tropical"] .hero .kicker{color:rgba(255,255,255,.85)}
+.hero .card{color:var(--ink)}
+
+/* 📒 手帳：方格紙底、紙膠帶、卡片微歪 */
+[data-theme="scrapbook"] body{background-image:linear-gradient(rgba(156,195,213,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(156,195,213,.18) 1px,transparent 1px);background-size:22px 22px}
+[data-theme="scrapbook"] .card{position:relative}
+[data-theme="scrapbook"] .card::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:20px;margin-left:-42px;background:color-mix(in srgb,var(--c2) 70%,transparent);transform:rotate(-3deg);opacity:.85}
+[data-theme="scrapbook"] .card:nth-of-type(3n+2)::before{background:color-mix(in srgb,var(--c3) 70%,transparent);transform:rotate(2deg);left:22%}
+[data-theme="scrapbook"] .card:nth-of-type(3n)::before{background:color-mix(in srgb,var(--c1) 60%,transparent);transform:rotate(-1deg);left:74%}
+[data-theme="scrapbook"] .card:nth-of-type(odd){transform:rotate(-.4deg)}
+[data-theme="scrapbook"] .card:nth-of-type(even){transform:rotate(.35deg)}
+[data-theme="scrapbook"] .hero-art{background:var(--paper);padding:10px 10px 34px;box-shadow:var(--shadow-lift);transform:rotate(-1.5deg);border-radius:3px}
+
+/* 🎫 登機證：深藍頁首、打孔線、等寬字 */
+[data-theme="boarding"] .hero{color:#FFFBF2}
+[data-theme="boarding"] .hero .sub,[data-theme="boarding"] .hero .stat span{color:#E9DFC9}
+[data-theme="boarding"] .hero .stat b{color:var(--c2);font-family:var(--font-mono)}
+[data-theme="boarding"] .hero .kicker{color:var(--c2);font-family:var(--font-mono)}
+[data-theme="boarding"] .hero-art{background:#FFFBF2;border-radius:10px;padding:8px;position:relative}
+[data-theme="boarding"] .card{position:relative}
+[data-theme="boarding"] .card.ticket{border-style:solid;background:radial-gradient(circle at 0 50%,transparent 11px,var(--paper) 12px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 11px,var(--paper) 12px) right/51% 100% no-repeat;border:0;box-shadow:0 0 0 1.5px var(--bc) inset}
+[data-theme="boarding"] .perf{border-top:2px dashed var(--line);margin:12px -16px}
+[data-theme="boarding"] .day-chip b,[data-theme="boarding"] .t{font-family:var(--font-mono)}
+[data-theme="boarding"] .stamp{display:inline-block;border:2px solid var(--c1);color:var(--c1);border-radius:8px;padding:2px 10px;transform:rotate(-6deg);font-family:var(--font-mono);font-weight:700;letter-spacing:1px}
+
+/* 🫧 玻璃：背景照片／漸層＋毛玻璃 */
+[data-theme="glass"] body{background:var(--photo,radial-gradient(1200px 600px at 10% -10%,#FFD9A8 0,transparent 60%),radial-gradient(900px 700px at 110% 10%,#A9D8F5 0,transparent 55%),radial-gradient(900px 900px at 50% 110%,#BDE8C9 0,transparent 60%),#DCE7F2);background-attachment:fixed;background-size:cover}
+[data-theme="glass"] .card,[data-theme="glass"] .topbar,[data-theme="glass"] .day-chip,[data-theme="glass"] nav.tabs{-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+[data-theme="glass"] .topbar,[data-theme="glass"] nav.tabs{background:rgba(255,255,255,.55) !important}
+[data-theme="glass"] .day-chip{background:rgba(255,255,255,.45) !important;border:1px solid rgba(255,255,255,.7) !important}
+[data-theme="glass"] .hero-art{border-radius:26px;overflow:hidden;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.7)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-theme="glass"]{--paper:rgba(255,255,255,.92)}
+}
+
+/* 📰 雜誌：大標、細線分隔、沒有圓角 */
+[data-theme="magazine"] .card{border-width:0;border-top:1px solid var(--bc);background:transparent;padding-left:0;padding-right:0}
+[data-theme="magazine"] .hero h1{font-size:40px;line-height:1.15;font-weight:900;letter-spacing:-.5px}
+[data-theme="magazine"] .hero .kicker{letter-spacing:3px;text-transform:uppercase;color:var(--c1)}
+[data-theme="magazine"] h2{font-size:26px;font-weight:900;border-bottom:3px solid var(--ink);padding-bottom:6px}
+[data-theme="magazine"] .day-chip{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent}
+[data-theme="magazine"] .day-chip.on{border-bottom-color:var(--c1);background:transparent;color:var(--ink)}
+[data-theme="magazine"] .btn{border:1px solid var(--ink)}
+
+/* 🌅 拾光成詩：紙纖維與顆粒、套印偏差、編號小標、圓弧與圓點點綴 */
+[data-theme="poem"] body{background-color:var(--bg);background-image:var(--grain),var(--fiber);background-size:160px 160px,300px 300px;background-blend-mode:multiply}
+[data-theme="poem"] body{counter-reset:poem}
+[data-theme="poem"] .topbar{border-bottom-color:var(--line)}
+[data-theme="poem"] .hero .kicker{font-family:var(--font-head);font-weight:400;font-size:25px;line-height:1.15;letter-spacing:.5px;text-transform:none;color:var(--ink);margin-top:6px}
+[data-theme="poem"] .hero h1{font-family:var(--font-body);font-size:20px;font-weight:700;letter-spacing:1px;text-shadow:none}
+[data-theme="poem"] .hero-art{position:relative;border-radius:0;background:var(--paper);padding:14px 14px 30px;border:1px solid var(--line)}
+[data-theme="poem"] .hero-art svg{filter:drop-shadow(1.2px .8px 0 color-mix(in srgb,var(--c3) 30%,transparent))}
+[data-theme="poem"] .hero-art::after{content:"";position:absolute;inset:14px 14px 30px;background-image:var(--grain);background-size:120px 120px;mix-blend-mode:multiply;opacity:.9;pointer-events:none}
+[data-theme="poem"] .hero-art::before{content:"N° 01  ·  a trip in verse";position:absolute;left:14px;bottom:8px;font-family:var(--font-head);font-style:italic;font-size:12px;letter-spacing:1.5px;color:var(--muted)}
+[data-theme="poem"] h2{font-weight:500;counter-increment:poem;position:relative;padding-bottom:8px;border-bottom:1px solid var(--line)}
+[data-theme="poem"] h2::before{content:counter(poem,decimal-leading-zero);display:block;font-family:var(--font-head);font-style:italic;font-weight:400;font-size:13px;letter-spacing:2px;color:var(--c1-ink)}
+[data-theme="poem"] h2::after{content:"";position:absolute;right:0;bottom:-4px;width:7px;height:7px;border-radius:50%;background:var(--c1)}
+[data-theme="poem"] .card{background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--c2) 24%,transparent) 0 30px,transparent 31px),var(--paper);border-color:var(--line)}
+[data-theme="poem"] .btn{border:1px solid var(--ink)}
+[data-theme="poem"] .day-chip{border:1px solid var(--line);border-radius:99px}
+[data-theme="poem"] .day-chip.on{background:var(--c3);color:#FBF7EF;border-color:var(--c3)}
+[data-theme="poem"] .day-chip.on span{color:#E8F0EF}
+[data-theme="poem"] .topbar a.on{background:transparent;border-radius:0;box-shadow:inset 0 -2px 0 var(--c1)}
+/* ===== THEMES END ===== */
+
+/* ===== 版面（各風格共用） ===== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-size:16.5px;line-height:1.65;padding-top:calc(52px + env(safe-area-inset-top));overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+section{scroll-margin-top:64px}
+
+/* 頂端固定選單 */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--paper);border-bottom:var(--bw) solid var(--bc);padding-top:env(safe-area-inset-top)}
+[data-theme="tropical"] .topbar,[data-theme="glass"] .topbar{border-bottom:1px solid var(--line)}
+.topbar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:4px;height:52px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+.topbar .in::-webkit-scrollbar{display:none}
+.topbar .brand{font-weight:800;font-family:var(--font-head);margin-right:auto;white-space:nowrap;padding:0 6px;font-size:15px}
+.topbar a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:700;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.topbar a.on{background:var(--c2);color:var(--ink)}
+[data-theme="magazine"] .topbar a.on{background:transparent;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* 首頁 */
+.hero{background:var(--hero-bg);padding:18px 0 22px}
+.hero-art{margin:4px 0 14px}
+.hero-art svg{display:block;width:100%;height:auto}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:1px}
+.hero h1{margin:2px 0 4px;font-size:30px;line-height:1.25}
+.hero .sub{margin:0;color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.stat{text-align:center}
+.stat b{display:block;font-size:26px;line-height:1.1;color:var(--c1-ink);font-family:var(--font-head)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.count{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.count .n{font-size:44px;font-weight:800;line-height:1;color:var(--c1-ink);font-family:var(--font-head)}
+.intro{margin:10px 0 0}
+
+h2{font-size:22px;margin:30px 0 10px;line-height:1.3}
+h3{font-size:17px;margin:0 0 4px}
+.card{padding:16px;margin:14px 0}
+.muted{color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;font:inherit;font-size:14.5px;font-weight:700;text-decoration:none;cursor:pointer;background:var(--paper);color:var(--ink);min-height:44px;border:1.5px solid var(--line)}
+.btn.main{background:var(--c1);color:var(--on-c1);border-color:var(--c1)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* 出發前準備 */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start}
+.step .no{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--c3);color:var(--ink);border:var(--bw) solid var(--bc)}
+[data-theme="tropical"] .step .no,[data-theme="glass"] .step .no{color:#fff;background:var(--c3)}
+.step b{display:block}
+.step p{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+.fees{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:4px}
+.fee{padding:12px;text-align:center}
+.fee b{display:block;font-size:24px;color:var(--c1-ink);font-family:var(--font-head)}
+.fee span{font-size:13px;color:var(--muted)}
+
+/* 航班 */
+.fl-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fl-route{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:12px 0 6px}
+.fl-code{font-size:28px;font-weight:800;letter-spacing:1px;font-family:var(--font-mono)}
+.fl-time{font-size:20px;font-weight:800;color:var(--c1-ink)}
+.fl-sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.fl-mid{text-align:center;color:var(--muted);font-size:22px}
+.fl-mid small{display:block;font-size:11.5px;white-space:nowrap}
+.fl-r{text-align:right}
+
+/* 每日行程 */
+.days{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 8px;margin:0 -16px;scrollbar-width:none;position:sticky;top:calc(52px + env(safe-area-inset-top));background:var(--bg);z-index:10}
+[data-theme="glass"] .days{background:transparent}
+.days::-webkit-scrollbar{display:none}
+.day-chip{flex:0 0 auto;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius-s);padding:6px 12px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);min-width:78px}
+.day-chip b{display:block;font-size:15px}
+.day-chip span{font-size:12px;color:var(--muted);white-space:nowrap}
+.day-chip.on{background:var(--c2);color:var(--ink)}
+[data-theme="tropical"] .day-chip.on{background:var(--c1);color:#fff;border-color:var(--c1)}
+[data-theme="tropical"] .day-chip.on span{color:#fff}
+[data-theme="boarding"] .day-chip.on{background:var(--c3);color:#FFFBF2}
+[data-theme="boarding"] .day-chip.on span{color:#E9DFC9}
+.day-chip.today{outline:2px dashed var(--c4-ink);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.filters button{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:5px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink);min-height:36px}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.day-head h3{font-size:20px;margin:4px 0 2px}
+.day-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);margin-top:6px}
+.tl{list-style:none;margin:10px 0 0;padding:0}
+.item{display:grid;grid-template-columns:54px 1fr;gap:10px;margin-bottom:10px}
+.item .t{text-align:right;font-weight:800;padding-top:12px;color:var(--c1-ink);font-size:15px}
+.item .box{padding:12px 14px;margin:0}
+.item .box h4{margin:0;font-size:16.5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.item .box p{margin:4px 0 0;font-size:14.5px}
+.item .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.item .map{font-size:13.5px;font-weight:700;color:var(--c3-ink);text-decoration:none;display:inline-block;margin-top:6px}
+.item.hide{display:none}
+.tipbox{background:color-mix(in srgb,var(--c2) 26%,var(--paper));border-radius:var(--radius-s);padding:12px 14px;margin:12px 0;font-size:14.5px;border:1.5px dashed color-mix(in srgb,var(--c2) 80%,var(--ink))}
+.daynav{display:flex;justify-content:space-between;gap:8px;margin:10px 0}
+.item .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
+.item .acts .map{margin-top:0}
+.sheet{position:fixed;inset:0;background:rgba(30,25,20,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet-in{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));position:relative}
+[data-theme="glass"] .sheet-in{background:#F2F6FA}
+[data-theme="poem"] .sheet-in,[data-theme="magazine"] .sheet-in{border-radius:0}
+.sheet-x{position:absolute;right:12px;top:12px;border:0;background:var(--paper);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink)}
+
+/* 待辦清單 */
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{width:24px;height:24px;accent-color:var(--c4-ink);flex:0 0 auto;margin-top:2px}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.check small{display:block;color:var(--muted);font-size:13px}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.progress i{display:block;height:100%;background:var(--c4);transition:width .3s}
+
+/* 住宿 */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:8px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:700}
+
+.foot{text-align:center;color:var(--muted);font-size:13px;margin:34px 0 24px}
+.foot a{font-weight:700}
+
+/* 風格切換列（預覽用，平常不顯示） */
+.switcher{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;gap:4px;background:var(--paper);border:1.5px solid var(--bc);border-radius:99px;padding:5px;box-shadow:var(--shadow-lift);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.switcher button{border:0;background:none;border-radius:99px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
+.switcher button.on{background:var(--ink);color:var(--paper)}
+
+/* ===== bilingual + flags (added for this trip) ===== */
+.zh{display:block;font-size:.84em;font-weight:400;opacity:.82;line-height:1.5;margin-top:1px}
+.zhi{font-size:.84em;font-weight:400;opacity:.85}
+h4 .zh,h3 .zh,h1 .zh,h2 .zh{font-weight:400}
+.topbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;text-align:center}
+.topbar a .zh{font-size:10.5px;margin-top:0}
+.day-chip span{display:block}
+.day-chip span .zh{font-size:11px}
+.flags{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}
+.tag.ok{color:var(--c4-ink);background:color-mix(in srgb,var(--c4) 28%,var(--paper))}
+.tag.pick{color:#7A5A00;background:color-mix(in srgb,var(--c2) 40%,var(--paper))}
+.tag.tbc{color:var(--c1-ink);background:var(--paper)}
+.tag.skip{color:var(--muted);background:color-mix(in srgb,var(--line) 55%,var(--paper));border-style:dashed}
+.langfab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:2px;background:var(--paper);border:1.5px solid var(--bc);border-radius:99px;padding:4px;box-shadow:var(--shadow-lift)}
+.langfab button{border:0;background:none;border-radius:99px;min-width:44px;min-height:36px;padding:0 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.langfab button.on{background:var(--ink);color:var(--paper)}
+.fl-sub .zh,.fl-mid small .zh{font-size:.9em}
+.stat span .zh{font-size:.9em}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+@media (max-width:480px){.topbar .brand{display:none}}
+/* ===== spending (expense tracker) ===== */
+.fab{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;min-height:48px;padding:0 18px;border-radius:99px;border:0;background:var(--c1);color:var(--on-c1);font:inherit;font-size:15px;font-weight:800;box-shadow:var(--shadow-lift),0 4px 14px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;gap:6px}
+.sp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.sp-pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;border:1.5px solid currentColor}
+.sp-pill.ok{color:var(--c4-ink)}.sp-pill.off{color:var(--muted)}.sp-pill.wait{color:#7A5A00}.sp-pill.bad{color:var(--alert)}
+.sp-tools{display:flex;gap:4px;flex-wrap:wrap}
+.sp-link{border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--c3-ink);min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline}
+.sp-total{text-align:center}
+.sp-big{font-family:var(--font-head);font-size:44px;font-weight:900;line-height:1.1;color:var(--ink)}
+.sp-sub{font-size:17px;color:var(--c1-ink);font-weight:700}
+.sp-owe{margin:12px 0 6px;padding:10px 12px;background:color-mix(in srgb,var(--c2) 30%,var(--paper));border-radius:var(--radius-s);font-size:16px}
+.sp-people{display:grid;gap:2px;font-size:13.5px;color:var(--muted)}
+.sp-rate{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--muted)}
+.sp-rate input{width:84px;font:inherit;font-size:16px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);text-align:center}
+.sp-budget{margin-top:10px;text-align:left}
+.sp-h3{margin:0 0 8px;font-size:17px}
+.sp-cat{margin-bottom:10px}.sp-cat-h{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700}
+.sp-list{list-style:none;margin:0 0 10px;padding:0}
+.sp-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sp-ico{width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--c2) 35%,var(--paper));display:grid;place-items:center;font-size:19px;flex:none}
+.sp-main{flex:1;min-width:0}.sp-main b{display:block;overflow-wrap:anywhere}
+.sp-main small,.sp-amt small{display:block;color:var(--muted);font-size:12.5px}
+.sp-amt{text-align:right;flex:none}
+.sp-del{border:0;background:none;font-size:18px;min-width:44px;min-height:44px;cursor:pointer;opacity:.6;flex:none}
+.f-title{margin:0 44px 10px 0;font-size:22px}
+.f-amt{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:var(--radius-s);padding:6px 14px;background:var(--paper)}
+.f-amt span{font-size:34px;font-weight:800;color:var(--c1-ink)}
+.f-amt input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:36px;font-weight:800;color:var(--ink)}
+.f-cad{margin:4px 2px 0;color:var(--muted);font-weight:700}
+.f-lbl{display:block;margin:14px 0 6px;font-size:13.5px;font-weight:800;letter-spacing:.3px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.seg button{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;border-radius:var(--radius-s)}
+.chips button.on,.seg button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.f-text{width:100%;box-sizing:border-box;min-height:46px;padding:8px 12px;margin-top:8px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:var(--paper);color:var(--ink)}
+.f-err{color:var(--alert);font-weight:700;min-height:1.4em;margin:8px 0 0}.f-ok{color:var(--c4-ink);font-weight:700;min-height:1.4em;margin:8px 0 0}
+.f-save{width:100%;justify-content:center;margin-top:8px;min-height:52px;font-size:17px}
+.sp-row{flex-wrap:wrap}
+.sp-main,.sp-amt{cursor:pointer}
+.sp-del{font-size:20px;opacity:.85}
+.sp-ask{flex-basis:100%;display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:6px 0 2px;font-weight:700;color:var(--alert)}
+.sp-ask .btn{min-height:44px}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main menu"><div class="in" id="topnav"></div></nav>
+
+<main>
+  <section id="home" class="hero"><div class="wrap" id="home-in"></div></section>
+  <div class="wrap">
+    <section id="prep"></section>
+    <section id="flights"></section>
+    <section id="days"></section>
+    <section id="spend"></section>
+    <section id="list"></section>
+    <section id="stay"></section>
+    <p class="foot" id="foot"></p>
+  </div>
+</main>
+
+<div id="langfab" class="langfab" role="group" aria-label="Language"></div>
+<button id="fab" class="fab" type="button" aria-label="Add expense"></button>
+<div id="addsheet" class="sheet" role="dialog" aria-modal="true" aria-label="Add expense"><div class="sheet-in"></div></div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="Spot story"><div class="sheet-in"></div></div>
+<script>
+/* =========================================================
+   ✏️ 設定區 / Settings — London, Dec 2026 (Jason & Vita)
+   Every visible string is ["English", "繁體中文"] so the page can show EN, 中, or both.
+   Privacy: no booking references, no passport numbers, no home addresses on this page.
+   ========================================================= */
+const THEME = "boarding";
+const SHOW_SWITCHER = false;
+const PHOTO = "";
+
+const TRIP = {
+  key: "london-2026",
+  title: ["London in December", "倫敦十二月之旅"],
+  short: "London '26",
+  kicker: "LONDON ・ DEC 2026",
+  dates: ["Dec 2 – 9, 2026 · 8 days", "2026 / 12 / 02（三）– 12 / 09（三）・8 天"],
+  start: "2026-12-02", end: "2026-12-09",
+  tz: "Europe/London",
+  tzNote: ["All times are London time (GMT, 5 hours ahead of Toronto).", "所有時間皆為倫敦時間（GMT，比多倫多快 5 小時）。"],
+  stats: [
+    ["8", ["days", "天"]],
+    ["3", ["nights in London", "晚倫敦"]],
+    ["1", ["day in York", "天約克"]],
+    ["1", ["West End show", "場西區劇"]],
+  ],
+  intro: [
+    "Jason and Vita land at Heathrow on a December morning: a museum, a West End show, and Christmas lights from Oxford Street to Covent Garden and the Southbank. Vita flies home on Sunday; Jason heads north to family in Wakefield, with a day in York before flying back to Toronto.",
+    "Jason 和 Vita 在十二月的早晨降落希斯路機場：逛博物館、看西區舞台劇，從牛津街、柯芬園到南岸一路看聖誕燈。星期日 Vita 先飛回家；Jason 北上到 Wakefield 探親，中間去一趟約克，再飛回多倫多。",
+  ],
+  prep: {
+    title: ["Before You Go", "出發前準備"],
+    lead: [
+      "Visitors need a UK ETA before travelling. Apply with the passport you will actually travel on; approval can take up to 3 working days.",
+      "入境英國前需要先取得 UK ETA。請用實際出行的護照申請，審批最長可能要 3 個工作天。",
+    ],
+    steps: [
+      [["Check your passports", "確認護照效期"], ["Valid for the whole trip, for both of you.", "兩個人的護照在整趟旅程都要有效。"]],
+      [["UK ETA — one each", "UK ETA：每人一份"], ["Apply on gov.uk/eta or the official UK ETA app. Screenshot the approval email.", "到 gov.uk/eta 或官方 UK ETA app 申請，並截圖核准郵件。"]],
+      [["Travel insurance", "旅遊保險"], ["Check your credit-card cover first, then decide.", "先查信用卡附帶的保障，再決定要不要另買。"]],
+      [["UK SIM cards", "英國 SIM 卡"], ["Both phones are physical-SIM only (no eSIM). Test that the phone is unlocked, and swap SIMs on the plane before landing. Move 2FA codes to an authenticator app.", "兩支手機都只能用實體 SIM（不支援 eSIM）。先確認手機已解鎖，降落前在飛機上換卡；雙重驗證改用驗證器 app。"]],
+      [["Pay by tap", "感應付款"], ["Use a contactless card or phone for the Tube and trains. Tap the same card in and out; one card per person so the daily cap works.", "地鐵和火車用感應信用卡或手機付款。進出站刷同一張卡；每人一張卡，每日封頂才會生效。"]],
+    ],
+    fees: [
+      ["£20", ["UK ETA (each)", "UK ETA（每人）"]],
+      ["£10.50", ["Tube daily cap, Zones 1–3", "地鐵單日封頂（1–3 區）"]],
+      ["£9–9.90", ["Heathrow → Ealing, Elizabeth line", "希斯路 → Ealing，伊莉莎白線"]],
+    ],
+    note: ["Rules and fares change — the official websites are the final word.", "規定和費用以官方網站最新公告為準。"],
+    links: [
+      [["Apply for a UK ETA", "申請 UK ETA"], "https://www.gov.uk/eta"],
+      [["TfL journey planner", "TfL 路線規劃"], "https://tfl.gov.uk/plan-a-journey/"],
+    ],
+  },
+  flights: [
+    { dir: ["Outbound", "去程"], must: true, date: ["Wed Dec 2 → Thu Dec 3", "12/02（三）→ 12/03（四）"], airline: "Air Canada", no: "AC 856",
+      from: "YYZ", fromCity: ["Toronto · T1", "多倫多 T1"], dep: "20:10", to: "LHR", toCity: ["London Heathrow · T2", "倫敦希斯路 T2"], arr: "08:30 +1", dur: ["7 h 20 min", "約 7 小時 20 分"],
+      note: ["Jason and Vita are on the same flight (separate bookings). Bag drop opens 4 h before departure; check-in closes 60 min before. No paid seat selection — take the seats you are given.", "Jason 和 Vita 搭同一班機（各自訂位）。託運櫃檯起飛前 4 小時開放，登機報到起飛前 60 分鐘截止。沒有加購選位，拿到哪個座位就坐哪個。"] },
+    { dir: ["Home · Vita", "回程・Vita"], date: ["Sun Dec 6", "12/06（日）"], airline: ["Airline to be added", "航空公司待補"], no: "TBC",
+      from: "LHR", fromCity: ["London Heathrow", "倫敦希斯路"], dep: "11:00", to: "—", toCity: ["Details to be added", "目的地待補"], arr: "—", dur: "—",
+      note: ["Vita has a checked bag, so be at Heathrow by about 08:00. Terminal and flight number to be added.", "Vita 有託運行李，約 08:00 要到希斯路。航廈與航班編號待補。"] },
+    { dir: ["Return · Jason", "回程・Jason"], date: ["Wed Dec 9", "12/09（三）"], airline: "Air Canada", no: "AC 859",
+      from: "LHR", fromCity: ["London Heathrow · T2", "倫敦希斯路 T2"], dep: "18:00", to: "YYZ", toCity: ["Toronto · T1", "多倫多 T1"], arr: "21:05", dur: ["8 h 05 min", "約 8 小時 5 分"],
+      note: ["Backpack only, so no bag drop. Basic fare: no changes or cancellations. Check-in closes 17:00.", "只有背包，不用託運。基本艙等不能改期或退票。17:00 截止報到。"] },
+  ],
+  cats: [
+    ["sight", ["📍 Sights", "📍 景點"]], ["show", ["🎭 Show", "🎭 演出"]], ["food", ["🍽️ Food", "🍽️ 吃喝"]],
+    ["shop", ["🛍️ Shop", "🛍️ 逛街"]], ["move", ["🚇 Move", "🚇 交通"]], ["stay", ["🛏️ Stay", "🛏️ 住宿"]],
+  ],
+  days: [
+    /* ---------------- Day 1 ---------------- */
+    { date: "2026-12-02", label: ["Fly out", "出發"], title: ["Day 1 · Overnight to London", "Day 1・搭紅眼班機飛倫敦"],
+      route: ["Toronto → London", "多倫多 → 倫敦"], move: ["Air Canada AC 856", "加航 AC 856"], stay: ["On the plane", "在飛機上"],
+      items: [
+        { k: "d1a", time: "~17:00", cat: "move", title: ["Leave for Toronto Pearson, Terminal 1", "出發前往多倫多皮爾遜機場 T1"], desc: ["Check-in closes at 19:10. Boarding pass already in your phone wallet, offline maps downloaded.", "19:10 截止報到。登機證先存進手機錢包，離線地圖先下載好。"], tags: ["car"] },
+        { k: "d1b", time: "20:10", cat: "move", title: ["AC 856 departs for London", "AC 856 起飛前往倫敦"], desc: ["Swap to the UK SIM before landing. Sleep if you can — Thursday is a long day.", "降落前換上英國 SIM。盡量睡一下，星期四是很長的一天。"], tags: ["flight"], must: true, booked: true },
+      ],
+      tip: ["Pack by noon. Download offline Google Maps and TfL Go before you leave.", "中午前打包好。出發前下載離線 Google 地圖和 TfL Go。"] },
+    /* ---------------- Day 2 ---------------- */
+    { date: "2026-12-03", label: ["Land · Museum · Show", "抵達・博物館・看劇"], title: ["Day 2 · Land, museum, West End", "Day 2・抵達、博物館、西區舞台劇"],
+      route: ["Heathrow → Ealing → Soho → Bloomsbury → West End", "希斯路 → Ealing → Soho → Bloomsbury → 西區"], move: ["Elizabeth line, walking", "伊莉莎白線、步行"], stay: ["Hotel Xanadu, Ealing", "Ealing 的 Hotel Xanadu"],
+      items: [
+        { k: "d2a", time: "08:30", cat: "move", title: ["Land at Heathrow Terminal 2", "降落希斯路 T2"], desc: ["Immigration can take 45–60 minutes. Switch the UK SIM on at the airport.", "入境排隊可能要 45–60 分鐘。在機場開啟英國 SIM 上網。"], tags: ["flight"] },
+        { k: "d2b", time: "~09:30", cat: "move", title: ["Elizabeth line to Ealing Broadway", "搭伊莉莎白線到 Ealing Broadway"], desc: ["Direct, about 19 minutes from Heathrow T2&3 (about £9–9.90 each). Tap in and out with the same card.", "直達，從希斯路 T2&3 約 19 分鐘（每人約 £9–9.90）。進出站刷同一張卡。"], tags: ["train"], map: "Ealing Broadway Station" },
+        { k: "d2c", time: "~10:30", cat: "stay", title: ["Drop your bags at Hotel Xanadu", "到 Hotel Xanadu 寄放行李"], desc: ["Check-in is from 14:00, so leave the backpack at the front desk (luggage storage). Carry only a small bag to the museum.", "14:00 才能入住，先把背包寄在櫃檯（有行李寄存）。去博物館只帶小包。"], tags: ["walk"], map: "Hotel Xanadu Ealing London" },
+        { k: "d2d", time: "~11:30", cat: "food", pick: true, title: ["Brunch in Soho — choose one", "Soho 早午餐（二選一）"], desc: ["The Breakfast Club (all-day menu, 07:30–15:00, often a queue), or Wetherspoon Montagu Pyke next to the theatre (breakfast may end around 11:00–12:00). Eat before the museum: re-entry is not guaranteed.", "The Breakfast Club（全天菜單，07:30–15:00，常要排隊），或劇院旁的 Wetherspoon Montagu Pyke（早餐約 11:00–12:00 結束）。進博物館前先吃，因為不保證能重新入場。"], tags: ["train"], map: "The Breakfast Club Soho" },
+        { k: "d2e", time: "13:20", cat: "sight", title: ["British Museum", "大英博物館"], desc: ["Free timed tickets booked for 13:30 (2 people). Arrive about 10 minutes before, not much earlier. No wheeled cases or large luggage inside; closes 17:00, last entry 16:45. About 3 hours is plenty.", "已預約 13:30 免費入場時段（2 人）。提早約 10 分鐘到就好。館內不准帶有輪子的行李箱或大件行李；17:00 閉館、16:45 最後入場。約 3 小時就夠。"], tags: ["walk"], must: true, booked: true, map: "British Museum London",
+          story: { lead: ["A museum that opened its doors in 1759 — and has been free ever since", "1759 年開門、至今仍免費入場的博物館"],
+            body: [["In 1753 an Act of Parliament created the world's first free, national, public museum. It opened in 1759 to 'all studious and curious persons'. At first you had to apply for a ticket and visiting hours were limited.", "1753 年，國會通過法案，成立了世界上第一座免費的國家級公共博物館，1759 年向「所有好學好奇的人」開放。起初要先申請門票，開放時間也很有限。"],
+                   ["The collection began with physician Sir Hans Sloane, whose huge collection was bought for the public, together with the Cotton, Harley and Royal Libraries. Later the Round Reading Room (1857) and the Great Court (2000) were added.", "館藏的起點是醫生 Hans Sloane 爵士的龐大收藏，國家買下後與 Cotton、Harley 和皇家圖書館的藏書一起成為大英博物館。後來又加建了圓形閱覽室（1857）和大中庭（2000）。"]],
+            see: [["The Great Court — the largest covered public square in Europe", "大中庭——歐洲最大的有頂公共廣場"], ["Pick 3–4 galleries before you go; special exhibitions cost extra", "出發前先挑 3–4 個展廳；特展另外收費"]],
+            how: ["Eat first, go through security, and choose highlights instead of trying to see everything. Keep the bag small.", "先吃飯，過安檢後挑重點看，不要想一次看完。包包要小。"], stay: ["About 3 hours", "約 3 小時"],
+            fact: ["The museum is older than the USA: it opened in 1759, 17 years before the Declaration of Independence.", "大英博物館比美國還老：1759 年開放，比《獨立宣言》早 17 年。"],
+            src: [["British Museum — History", "https://www.britishmuseum.org/about-us/british-museum-story/history"], ["British Museum — 29 things you didn't know", "https://www.britishmuseum.org/blog/29-things-you-probably-didnt-know-about-british-museum"]] } },
+        { k: "d2f", time: "17:30", cat: "food", title: ["Dinner: Hobson's Fish & Chips, Soho", "晚餐：Soho 的 Hobson's 炸魚薯條"], desc: ["Table booked for 2 at 17:30, on St Anne's Court. Roughly £20–25 each. It is about a 7-minute walk to the theatre: leave by 18:20.", "已訂 17:30 兩位，在 St Anne's Court。每人約 £20–25。走路到劇院約 7 分鐘：18:20 前出發。"], tags: ["walk"], must: true, booked: true, map: "Hobson's Fish & Chips Soho" },
+        { k: "d2g", time: "19:00", cat: "show", title: ["Stranger Things: The First Shadow", "《Stranger Things：The First Shadow》"], desc: ["Phoenix Theatre, 110 Charing Cross Road. About 3 hours with one interval, ends around 22:00. Tickets bought by Vita — make sure both phones have them.", "Phoenix Theatre，110 Charing Cross Road。含一次中場約 3 小時，約 22:00 散場。票由 Vita 購買，兩支手機都要有電子票。"], tags: ["walk"], must: true, booked: true, map: "Phoenix Theatre London" },
+        { k: "d2h", time: "~22:00", cat: "move", title: ["Straight home by Elizabeth line", "直接搭伊莉莎白線回家"], desc: ["Tottenham Court Road is about 2 minutes away. No night service on the Elizabeth line; the last weekday train is around 23:30 (to be verified). Don't linger after the show.", "Tottenham Court Road 站走路約 2 分鐘。伊莉莎白線沒有夜間班次，平日末班約 23:30（待核對）。散場後不要逗留。"], tags: ["train"], map: "Tottenham Court Road Station" },
+      ],
+      tip: ["A heavy day after an overnight flight. If you're fading, choose fewer galleries — keep dinner and the show.", "紅眼班機後的重量級一天。撐不住就少逛幾個展廳，保留晚餐和看劇。"] },
+    /* ---------------- Day 3 ---------------- */
+    { date: "2026-12-04", label: ["Westminster · Borough · Lights", "西敏・Borough・聖誕燈"], title: ["Day 3 · Royal London and Covent Garden lights", "Day 3・皇家倫敦與柯芬園燈飾"],
+      route: ["Ealing → Pimlico → Westminster → Borough → Tower Bridge → Covent Garden", "Ealing → Pimlico → 西敏 → Borough → 塔橋 → 柯芬園"], move: ["District line, Jubilee line, walking", "District 線、Jubilee 線、步行"], stay: ["Hotel Xanadu, Ealing", "Ealing 的 Hotel Xanadu"],
+      items: [
+        { k: "d3a", time: "~09:15", cat: "food", title: ["Breakfast at Regency Café, Pimlico", "Pimlico 的 Regency Café 早餐"], desc: ["Take the District line from Ealing Broadway to Victoria, then walk. Opening hours conflict between sources, so check before you go.", "從 Ealing Broadway 搭 District 線到 Victoria 再走路。各來源的營業時間不一致，出發前先查。"], tags: ["train"], tbc: true, map: "Regency Cafe Pimlico" },
+        { k: "d3b", time: "10:30", cat: "sight", title: ["Buckingham Palace and Changing the Guard", "白金漢宮與衛兵交接"], desc: ["Ceremony at 11:00 (King's Guard: Mon/Wed/Fri). Friday fits the pattern, but the official calendar is published only to 30 Nov; one unofficial list includes Dec 4. The Palace interior is closed in winter — outside views only.", "典禮 11:00（King's Guard 逢週一、三、五）。星期五符合慣例，但官方日曆只公布到 11/30；有一份非官方名單列了 12/4。宮殿內部冬季不開放，只能看外觀。"], tags: ["train", "walk"], tbc: true, map: "Buckingham Palace",
+          story: { lead: ["A free ceremony at 11:00 — if the calendar says it's on", "早上 11:00 的免費典禮——前提是日曆有排"],
+            body: [["The Household Division's official calendar lists the Changing the Guard at 11:00. The King's Guard ceremony runs on Mondays, Wednesdays and Fridays; the Windsor Castle Guard on Tuesdays, Thursdays and Saturdays.", "近衛師的官方日曆把衛兵交接訂在 11:00。King's Guard 逢週一、三、五，Windsor Castle Guard 則是週二、四、六。"],
+                   ["Some days are a quieter 'Captain's Inspection' with no music instead of a full guard change, and dates are published month by month. As of Nov 29 the December dates were not out yet.", "有些日子是沒有音樂、較安靜的「隊長檢閱」，不是完整的交接；日程按月公布。截至 11/29，十二月的日期還沒公布。"]],
+            how: ["Re-check the Household Division calendar the week before. Arrive by about 10:30 to find a spot; outdoor events can be cancelled in bad weather. If it's not on, walk on to St James's Park.", "出發前一週再查一次近衛師日曆。約 10:30 到場佔位；戶外典禮遇惡劣天氣可能取消。若當天沒有，就直接走去 St James's Park。"], stay: ["About 45 minutes", "約 45 分鐘"],
+            src: [["The Household Division — Changing the Guard calendar", "https://www.householddivision.org.uk/changing-the-guard-calendar"]] } },
+        { k: "d3c", time: "12:00", cat: "sight", title: ["St James's Park → Big Ben, Parliament Square, the Abbey (outside)", "St James's Park → 大笨鐘、國會廣場、西敏寺（看外觀）"], desc: ["An easy walk. Westminster Abbey's interior and the Tower Bridge exhibition are skipped (paid). The Abbey's Evensong is free, Mon–Sat 17:00.", "輕鬆散步路線。西敏寺內部和塔橋展覽都不進去（要收費）。西敏寺的晚禱（Evensong）免費，週一至週六 17:00。"], tags: ["walk"], must: true, map: "Elizabeth Tower Big Ben London",
+          story: { lead: ["The most famous clock in the world — and 'Big Ben' is really the bell", "世界最有名的鐘——而「大笨鐘」其實是那口大鐘"],
+            body: [["After fire destroyed most of the Palace of Westminster in 1834, Charles Barry designed the new palace with a clock tower. Work on the tower began in 1843. The Great Clock started ticking on 31 May 1859, and the Great Bell first struck on 11 July 1859.", "1834 年一場大火燒毀了大部分的西敏宮，Charles Barry 設計新宮殿時加入了鐘樓。鐘樓 1843 年動工，大鐘 1859 年 5 月 31 日開始走動，7 月 11 日首次敲響。"],
+                   ["The tower was renamed the Elizabeth Tower in 2012 for the Queen's Diamond Jubilee, and a huge conservation project finished in 2022.", "鐘樓在 2012 年為紀念女王登基鑽禧而改名為伊莉莎白塔，歷時多年的大規模修復在 2022 年完成。"]],
+            see: [["The clock faces, best seen from Westminster Bridge or Parliament Square", "鐘面——從西敏橋或國會廣場看最好"], ["The tower is 96 m tall: 281 steps to the clock faces, 334 to the belfry", "鐘樓高 96 公尺：到鐘面有 281 級，到鐘室有 334 級"]],
+            how: ["Photos from Westminster Bridge and Parliament Square; the tower's interior tour is bookable separately and is not in the plan.", "從西敏橋和國會廣場拍照最好；塔內導覽要另外預約，不在這次計劃內。"], stay: ["20–30 minutes", "20–30 分鐘"],
+            fact: ["If Big Ben can't strike, the bell in St Paul's Cathedral is heard instead.", "如果大笨鐘無法鳴響，就改由聖保羅座堂的鐘代替。"],
+            src: [["UK Parliament — A brief history of Big Ben", "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/building-clock-tower/key-dates-/"], ["UK Parliament — Facts and figures", "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/"]] } },
+        { k: "d3d", time: "13:30", cat: "food", title: ["Lunch at Borough Market", "Borough Market 午餐"], desc: ["Jubilee line to London Bridge. Open 10:00–17:00 Monday to Friday through December (official). Food is roughly £8–15 each. Early afternoon is calmer than noon.", "搭 Jubilee 線到 London Bridge。十二月週一至週五 10:00–17:00 營業（官方）。食物每人約 £8–15。下午一點多比中午好逛。"], tags: ["train"], must: true, map: "Borough Market London",
+          story: { lead: ["A market that began with a bridge, about a thousand years ago", "一個約一千年前就隨著橋誕生的市集"],
+            body: [["Borough Market says its story began about 1,000 years ago, when a market took shape at the foot of London Bridge — and that its heritage is 'around 1,000 years of history'.", "Borough Market 表示，市集的故事約一千年前就從 London Bridge 橋腳開始，擁有「約一千年的歷史」。"],
+                   ["Today it is a working food market, open seven days a week through December.", "如今它仍是一個運作中的食物市集，十二月每天都營業。"]],
+            how: ["Walk the whole market once, then choose. Go early in your lunch slot — it is busiest around noon.", "先繞一圈再決定吃什麼。午餐時段提早到，中午前後人最多。"], stay: ["About 1 hour", "約 1 小時"],
+            src: [["Borough Market — Our story", "https://boroughmarket.org.uk/our-story/"], ["Borough Market — December opening times", "https://boroughmarket.org.uk/events/bank-holiday-opening-times/"]] } },
+        { k: "d3e", time: "~14:30", cat: "food", skip: true, title: ["Tea stop: Humble Crumble (Borough)", "下午茶：Humble Crumble（Borough 分店）"], desc: ["A quick crumble and tea next to the market. Friday hours come from one listing only, so confirm. Skip it if you're behind.", "在市集旁吃個 crumble、喝杯茶。星期五營業時間只來自一個資料來源，請再確認。時間緊就跳過。"], tags: ["walk"], tbc: true, map: "Humble Crumble Borough" },
+        { k: "d3f", time: "15:00", cat: "sight", title: ["Tower Bridge at dusk", "黃昏的塔橋"], desc: ["Walk across for free; the paid exhibition is skipped. Photos from Potters Fields Park or Butler's Wharf. Sunset is about 15:45.", "免費走過橋面；付費展覽不進去。到 Potters Fields Park 或 Butler's Wharf 拍照。日落約 15:45。"], tags: ["walk"], must: true, map: "Tower Bridge London",
+          story: { lead: ["A Victorian bridge that lifts in the middle", "一座中間會升起的維多利亞時代大橋"],
+            body: [["Sir Horace Jones and engineer Sir John Wolfe Barry proposed a bascule bridge with a central opening span in 1884. Building began in 1886; Jones died a year in, and Barry finished the job over the next eight years. The Prince of Wales opened it on 30 June 1894.", "Horace Jones 爵士與工程師 John Wolfe Barry 爵士在 1884 年提出中間可開啟的開合橋設計。1886 年動工，一年後 Jones 去世，由 Barry 在接下來八年完成。1894 年 6 月 30 日由威爾斯親王主持開幕。"],
+                   ["When it was built it was the most sophisticated bascule bridge ever completed, with the bascules driven by hydraulics powered by steam.", "落成時它是史上最精密的開合橋，橋面靠蒸汽驅動的液壓系統升降。"]],
+            see: [["The two towers and the high-level walkways, 42 m above the Thames", "兩座橋塔和高 42 公尺的高空步道"], ["The view from Potters Fields Park or Butler's Wharf", "從 Potters Fields Park 或 Butler's Wharf 看橋"]],
+            how: ["Walk across at dusk, then look back for photos. Check the bridge-lift times on the Tower Bridge website if you want to see it open.", "黃昏走過橋，再回頭拍照。想看橋升起，請到塔橋官網查升橋時間。"], stay: ["About 30 minutes", "約 30 分鐘"],
+            fact: ["On 9 July 1894, its first day for pedestrians, about 141,760 people crossed.", "1894 年 7 月 9 日開放給行人的第一天，約有 141,760 人過橋。"],
+            src: [["Tower Bridge — Timeline of its construction", "https://www.towerbridge.org.uk/stories/timeline-the-construction-of-tower-bridge"]] } },
+        { k: "d3g", time: "16:45", cat: "sight", title: ["Covent Garden Piazza and Christmas lights", "柯芬園廣場與聖誕燈"], desc: ["Free; the lights have been on since 12 Nov. Friday evening is very busy. Look first, then dinner.", "免費；燈飾 11/12 起亮。星期五晚上人很多。先看燈，再吃晚餐。"], tags: ["train"], must: true, map: "Covent Garden Piazza London",
+          story: { lead: ["An Italian-style square that turned into a market", "一座義式廣場，後來變成了市集"],
+            body: [["Inigo Jones laid out the Italian-style Piazza, and traders arrived almost at once. The first written mention of 'the new market in Covent Garden' dates from 1654, and in 1670 the Earl of Bedford got a grant formalising it — fruit, flowers, roots and herbs only.", "Inigo Jones 規劃了這座義大利風格的廣場，小販幾乎馬上就來了。1654 年有了「柯芬園新市集」的最早文字記錄，1670 年貝德福德伯爵取得特許，正式允許在此設市集——但只能賣水果、花、根莖和香草。"],
+                   ["The market building you see today opened in May 1830 and still works as a market building.", "今天看到的市集大樓 1830 年 5 月啟用，至今仍保留市集建築的功能。"]],
+            how: ["Arrive around 16:45 while the stalls are open, then walk to Blacklock (about 3 minutes). Expect crowds on a Friday.", "約 16:45 到，趁攤位還開時逛一圈，再走去 Blacklock（約 3 分鐘）。星期五人多。"], stay: ["About 1 hour", "約 1 小時"],
+            src: [["Covent Garden — The history of Covent Garden", "https://www.coventgarden.london/the-cg-edit/the-history-of-covent-garden"]] } },
+        { k: "d3h", time: "~18:30", cat: "food", title: ["Dinner: Blacklock, Covent Garden", "晚餐：柯芬園的 Blacklock"], desc: ["Steakhouse at 16a Bedford Street. Booked for 3 (Jason, Vita and Vita's friend); the exact time is still to be confirmed.", "牛排餐廳，位於 16a Bedford Street。已訂 3 位（Jason、Vita 和 Vita 的朋友）；確切時間待確認。"], tags: ["walk"], must: true, booked: true, tbc: true, map: "Blacklock Covent Garden" },
+        { k: "d3i", time: "~21:30", cat: "move", title: ["Home via Tottenham Court Road", "經 Tottenham Court Road 回家"], desc: ["About a 12-minute walk, then the Elizabeth line to Ealing Broadway. Be on a platform by about 22:30. Friday-night backup: the Central line Night Tube.", "走路約 12 分鐘，再搭伊莉莎白線回 Ealing Broadway。約 22:30 前到月台。星期五晚的備案：Central 線夜間地鐵。"], tags: ["walk", "train"], map: "Tottenham Court Road Station" },
+      ],
+      tip: ["Dark by about 16:00: outdoors by day, lights at night. If you fall behind, drop the Humble Crumble stop.", "約 16:00 天黑：白天看戶外景點，晚上看燈。進度落後就先砍 Humble Crumble。"] },
+    /* ---------------- Day 4 ---------------- */
+    { date: "2026-12-05", label: ["Notting Hill · Soho · Southbank", "Notting Hill・Soho・南岸"], title: ["Day 4 · Portobello, Oxford Street lights, Southbank", "Day 4・Portobello、牛津街燈飾、南岸"],
+      route: ["Ealing → Notting Hill → Soho → Oxford Street → Southbank", "Ealing → Notting Hill → Soho → 牛津街 → 南岸"], move: ["Central line, Jubilee line, District line, walking", "Central 線、Jubilee 線、District 線、步行"], stay: ["Hotel Xanadu, Ealing", "Ealing 的 Hotel Xanadu"],
+      items: [
+        { k: "d4a", time: "~08:30", cat: "sight", skip: true, pick: true, title: ["Maida Vale station — About Time photo stop (optional)", "Maida Vale 站——《真愛每一天》拍照點（選擇性）"], desc: ["Elizabeth line to Paddington, then the Bakerloo line two stops. A Grade II-listed station that opened in 1915 and appears in the About Time montage. It pushes everything back about 30 minutes, so leave the hotel by about 07:45 if you want it.", "搭伊莉莎白線到 Paddington，再搭 Bakerloo 線兩站。這是 1915 年啟用、列為二級保護建築的車站，出現在《真愛每一天》的蒙太奇片段。會讓後面全部延後約 30 分鐘，想去的話約 07:45 就要離開飯店。"], tags: ["train"], map: "Maida Vale Underground Station" },
+        { k: "d4b", time: "~09:00", cat: "food", title: ["Breakfast at Layla Bakery", "Layla Bakery 早餐"], desc: ["332 Portobello Road, near Ladbroke Grove. Croissants, babka and more. Usually a queue; hours differ by source (about 08:00–16:00), so go early.", "332 Portobello Road，近 Ladbroke Grove。可頌、babka 等。通常要排隊；營業時間各來源不一（約 08:00–16:00），請早點到。"], tags: ["train"], must: true, tbc: true, map: "Layla Bakery 332 Portobello Road" },
+        { k: "d4c", time: "~09:20", cat: "sight", skip: true, title: ["102 Golborne Road — Mary's flat in About Time", "Golborne Road 102 號——《真愛每一天》裡 Mary 的公寓"], desc: ["A free photo stop at the north end of Portobello Road, very close to Layla.", "Portobello Road 北端的免費拍照點，離 Layla 很近。"], tags: ["walk"], map: "102 Golborne Road London" },
+        { k: "d4d", time: "09:30", cat: "shop", title: ["Portobello Green vintage market", "Portobello Green 復古市集"], desc: ["Vintage clothes under the Westway, two minutes from Ladbroke Grove station. Vita's vintage stop.", "Westway 高架橋下的復古服飾，離 Ladbroke Grove 站 2 分鐘。Vita 的復古逛街站。"], tags: ["walk"], map: "Portobello Green Market" },
+        { k: "d4e", time: "10:30", cat: "shop", title: ["Portobello Road Market → Notting Hill Gate", "Portobello Road 市集 → Notting Hill Gate"], desc: ["Antiques stalls run Friday and Saturday, about 09:00–19:00. Walk south to Notting Hill Gate. Saturday is the busiest day; go early.", "古董攤位週五、週六約 09:00–19:00。往南走到 Notting Hill Gate。週六最擠，早點逛。"], tags: ["walk"], map: "Portobello Road Market" },
+        { k: "d4f", time: "13:15", cat: "food", title: ["Lunch: Barrafina, Dean Street", "午餐：Dean Street 的 Barrafina"], desc: ["Spanish tapas at the counter. Walk-in only: join the online virtual queue on your way (Central line, about 10 minutes). Lunch service 12:00–15:00. Roughly £40–50 each with drinks.", "吧台式西班牙小菜。只收現場候位：在路上先用網路排隊（搭 Central 線約 10 分鐘）。午餐時段 12:00–15:00。含飲料每人約 £40–50。"], tags: ["train"], must: true, map: "Barrafina Dean Street Soho" },
+        { k: "d4g", time: "~14:15", cat: "shop", title: ["Fortnum & Mason — just a look (Vita's pick)", "Fortnum & Mason——逛一逛（Vita 想去）"], desc: ["181 Piccadilly. Browsing only, no tea booked. If that changes: afternoon tea in the 4th-floor salon is from about £82–84 each, and weekends fill up.", "181 Piccadilly。只逛不吃下午茶，沒有訂位。若臨時想喝：4 樓茶沙龍的下午茶每人約 £82–84 起，週末容易客滿。"], tags: ["walk"], must: true, map: "Fortnum & Mason Piccadilly" },
+        { k: "d4h", time: "~14:50", cat: "sight", title: ["Soho · Carnaby Street · Regent Street lights", "Soho・Carnaby 街・攝政街燈飾"], desc: ["Carnaby's lights have been on since 4 Nov and Regent Street's angels since 5 Nov. 1 Newburgh Street is where Tim first sees Mary in About Time.", "Carnaby 的燈 11/4 起亮，攝政街天使燈 11/5 起亮。Newburgh Street 1 號是《真愛每一天》中 Tim 第一次看到 Mary 的地方。"], tags: ["walk"], map: "Carnaby Street London" },
+        { k: "d4i", time: "16:00", cat: "sight", title: ["Oxford Street lights + Harry Potter Shop", "牛津街燈飾＋哈利波特商店"], desc: ["Oxford Street's lights have a Harry Potter theme. The flagship Harry Potter shop at 134–140 Oxford Street opened on 4 Nov; hours and any booking rules are not confirmed.", "牛津街燈飾是哈利波特主題。134–140 Oxford Street 的哈利波特旗艦店 11/4 開幕；營業時間和是否需預約尚未確認。"], tags: ["walk"], must: true, tbc: true, map: "Harry Potter Shop 134 Oxford Street" },
+        { k: "d4j", time: "~16:50", cat: "shop", skip: true, title: ["Bond Street window-browsing", "Bond Street 櫥窗逛逛"], desc: ["The lights are unverified. This is the first thing to drop if the day feels packed.", "燈飾是否有亮未確認。若行程太趕，這是第一個要砍的。"], tags: ["walk"], map: "New Bond Street London" },
+        { k: "d4k", time: "~17:45", cat: "sight", title: ["Southbank Centre Winter Market + riverside", "南岸中心冬季市集＋河岸"], desc: ["Jubilee line from Bond Street towards Waterloo. Free entry; stalls 11:00–22:00 under Hungerford Bridge on Queen's Walk. Premium prices and smaller than expected, but the riverside walk is the real draw. It will be crowded on a Saturday evening.", "從 Bond Street 搭 Jubilee 線往 Waterloo。免費入場；攤位 11:00–22:00，位於 Hungerford 橋下 Queen's Walk。價格偏高、規模比想像小，但河岸散步才是重點。週六晚上會很擠。"], tags: ["train"], map: "Southbank Centre Winter Market" },
+        { k: "d4l", time: "~19:15", cat: "food", pick: true, title: ["Dinner — your call: A or B", "晚餐——你們選：A 或 B"], desc: ["A) Southbank Centre food-market stalls: cheapest, no booking. B) Wahaca Southbank: Mexican on the river (queues at peak; go early or book). Backups: Gourmet Pizza Co (Gabriel's Wharf), Strada Southbank, or Meson Don Felipe in Waterloo (tapas, bookable).", "A）南岸中心的美食市集攤位：最便宜、不用訂位。B）Wahaca Southbank：河邊的墨西哥菜（尖峰會排隊，早點去或先訂位）。備案：Gabriel's Wharf 的 Gourmet Pizza Co、Strada Southbank，或 Waterloo 的 Meson Don Felipe（西班牙小菜，可訂位）。"], tags: ["walk"], map: "Southbank Centre Food Market" },
+        { k: "d4m", time: "≤21:30", cat: "move", title: ["Home: Hungerford footbridge → Embankment → District line", "回家：Hungerford 人行橋 → Embankment → District 線"], desc: ["District line direct to Ealing Broadway, about 36 minutes. Check the board shows Ealing Broadway: not every District train goes there. Saturday-night backup: Central line Night Tube. Keep the night easy — Vita leaves very early on Sunday.", "District 線直達 Ealing Broadway，約 36 分鐘。要看月台板子是否寫 Ealing Broadway：不是每班 District 線都到。週六晚備案：Central 線夜間地鐵。早點休息——Vita 星期日一大早就要出發。"], tags: ["train"], map: "Embankment Station London" },
+      ],
+      tip: ["A full day. If you run late, drop Bond Street and the About Time photo stops first — Fortnum & Mason stays. Optional: Westminster Abbey Evensong at 17:00 (free), then Westminster Bridge to the Southbank.", "很滿的一天。進度落後就先砍 Bond Street 和《真愛每一天》拍照點——Fortnum & Mason 保留。選擇性：17:00 西敏寺晚禱（免費），再從西敏橋走去南岸。"] },
+    /* ---------------- Day 5 ---------------- */
+    { date: "2026-12-06", label: ["Wimbledon · North", "溫布頓・北上"], title: ["Day 5 · Wimbledon, then north to Yorkshire", "Day 5・溫布頓，然後北上約克郡"],
+      route: ["Ealing → Wimbledon → King's Cross → Wakefield", "Ealing → 溫布頓 → 國王十字 → Wakefield"], move: ["District line, Tube, LNER train", "District 線、地鐵、LNER 火車"], stay: ["Family in Wakefield", "Wakefield 的家人家"],
+      items: [
+        { k: "d5a", time: "~06:30", cat: "move", title: ["Walk Vita to Ealing Broadway → Heathrow", "送 Vita 到 Ealing Broadway → 希斯路"], desc: ["She takes the Elizabeth line (about 19 minutes; off-peak about £9). Be at Heathrow around 08:00 for the 11:00 flight — she has a checked bag. The first Sunday train time is not verified: check TfL Go the night before.", "她搭伊莉莎白線（約 19 分鐘；離峰約 £9）。11:00 的班機，約 08:00 要到希斯路——她有託運行李。星期日首班車時間尚未核對：前一晚用 TfL Go 查。"], tags: ["train"], must: true, tbc: true, map: "Ealing Broadway Station" },
+        { k: "d5b", time: "~07:30", cat: "stay", title: ["Back to the hotel to rest", "回飯店休息"], desc: ["A slow morning before the check-out.", "退房前悠閒休息。"], tags: ["walk"] },
+        { k: "d5c", time: "~10:00", cat: "stay", title: ["Check out (backpack with you)", "退房（背包隨身）"], desc: ["Check-out is by 11:00; you plan to leave around 10:00. Walk about 7 minutes to Ealing Broadway.", "11:00 前退房，預計 10:00 離開。走約 7 分鐘到 Ealing Broadway。"], tags: ["walk"] },
+        { k: "d5d", time: "~10:10", cat: "move", title: ["District line → Earl's Court → Southfields", "District 線 → Earl's Court → Southfields"], desc: ["Change at Earl's Court onto a Wimbledon-bound train. About 40–45 minutes. Check for Sunday engineering works on TfL Go.", "在 Earl's Court 換搭往 Wimbledon 的列車。約 40–45 分鐘。用 TfL Go 查星期日是否有施工。"], tags: ["train"], map: "Southfields Station London" },
+        { k: "d5e", time: "~11:10", cat: "move", title: ["Walk to Gate 4, Church Road", "走到 Church Road 4 號門"], desc: ["About 10–15 minutes from Southfields (estimate). Arrive at least 30 minutes early — bag checks are possible.", "從 Southfields 走約 10–15 分鐘（估計）。至少提早 30 分鐘到——可能要檢查包包。"], tags: ["walk"], map: "Wimbledon Lawn Tennis Museum Gate 4" },
+        { k: "d5f", time: "12:00", cat: "sight", title: ["Wimbledon Lawn Tennis Museum & Tour", "溫布頓網球博物館與導覽"], desc: ["A 90-minute guided tour of the grounds plus the museum. Not booked yet: book on bookings.wimbledon.com (about £32 for museum + tour; the 12:00 slot showed as available on Nov 15). Ask about the backpack policy when booking.", "90 分鐘的場館導覽加博物館。尚未訂票：到 bookings.wimbledon.com 訂（博物館＋導覽約 £32；11/15 時 12:00 場次仍有位）。訂票時順便問背包規定。"], tags: ["walk"], must: true, tbc: true, map: "Wimbledon Lawn Tennis Museum",
+          story: { lead: ["The world's largest tennis museum, on the grounds where the game's oldest tournament is played", "世界最大的網球博物館，就在網球最古老的賽事舉辦地"],
+            body: [["The first Championships were held in the 1870s at Worple Road, with 22 men entered and about 200 spectators; Spencer Gore became the first champion. The tournament moved to its present Church Road grounds in 1922.", "第一屆錦標賽在 1870 年代於 Worple Road 舉行，共 22 位男選手參賽、約 200 名觀眾，Spencer Gore 成為首位冠軍。1922 年賽事搬到現在的 Church Road 場地。"],
+                   ["The museum opened in 1977, Wimbledon's centenary year, and now holds more than 50,000 objects telling the story of lawn tennis — from a trendy Victorian pastime to a world-class tournament.", "博物館在 1977 年——溫布頓一百週年——開幕，現在收藏超過 50,000 件物品，講述草地網球從維多利亞時代的時髦消遣，到世界級賽事的故事。"]],
+            how: ["Arrive 30 minutes early at Gate 4. The tour covers the grounds; winter is a quiet time to see them without a crowd.", "提早 30 分鐘到 4 號門。導覽會走過場館；冬天來沒有人潮，可以清靜地參觀。"], stay: ["About 90 minutes for the tour", "導覽約 90 分鐘"],
+            fact: ["A bomb damaged Centre Court's roof in October 1940, and the Championships did not return until 1946.", "1940 年 10 月一枚炸彈損毀了中央球場的屋頂，錦標賽直到 1946 年才恢復。"],
+            src: [["Wimbledon — History", "https://www.wimbledon.com/en_GB/about/history"], ["Wimbledon — Museum (families page)", "https://www.wimbledon.com/en_GB/museum_and_tours/whats_on_for_families"]] } },
+        { k: "d5g", time: "~14:00", cat: "move", title: ["Leave Wimbledon → King's Cross (latest 14:30)", "離開溫布頓 → 國王十字（最晚 14:30）"], desc: ["Southfields to King's Cross takes about 35–45 minutes (District to Victoria + Victoria line, or via Earl's Court + Piccadilly line). Your train ticket is for one exact train, so 14:30 is the hard limit.", "Southfields 到國王十字約 35–45 分鐘（District 線到 Victoria 轉 Victoria 線，或經 Earl's Court 轉 Piccadilly 線）。火車票只限搭那一班，所以 14:30 是死線。"], tags: ["train"], must: true, map: "King's Cross St Pancras Station" },
+        { k: "d5h", time: "~16:05", cat: "move", title: ["At King's Cross — snack, then the platform", "在國王十字——吃點東西，再去月台"], desc: ["Eat here if you haven't. Platform 9¾ is optional (queues vary a lot). Be at the platform by about 16:05.", "還沒吃就在這裡吃。9¾ 月台可去可不去（排隊時間差很多）。約 16:05 到月台。"], tags: ["walk"], map: "Platform 9 3/4 King's Cross" },
+        { k: "d5i", time: "16:36", cat: "move", title: ["LNER King's Cross → Wakefield Westgate", "LNER 國王十字 → Wakefield Westgate"], desc: ["Booked, with a reserved seat. Arrives 18:36. Keep the e-ticket saved offline or in your phone wallet.", "已訂票並有指定座位。18:36 抵達。電子票請存成離線檔或放進手機錢包。"], tags: ["train"], must: true, booked: true, map: "King's Cross Station London" },
+        { k: "d5j", time: "18:36", cat: "stay", title: ["Arrive at Wakefield Westgate", "抵達 Wakefield Westgate"], desc: ["Family pick-up, then an evening with your auntie and nephew.", "家人來接，晚上和阿姨與外甥一起度過。"], tags: ["car"], map: "Wakefield Westgate Station" },
+      ],
+      tip: ["Hard rule: leave Wimbledon by about 14:30. Sunset is about 15:45, so the outdoor part of the tour comes first.", "鐵律：最晚約 14:30 離開溫布頓。日落約 15:45，導覽的戶外部分剛好趕在天黑前。"] },
+    /* ---------------- Day 6 ---------------- */
+    { date: "2026-12-07", label: ["York", "約克"], title: ["Day 6 · York: walls, Minster, Shambles", "Day 6・約克：城牆、大教堂、Shambles"],
+      route: ["Wakefield Westgate → York → back", "Wakefield Westgate → 約克 → 回程"], move: ["Direct train, about 40 minutes", "直達火車，約 40 分鐘"], stay: ["Family in Wakefield", "Wakefield 的家人家"],
+      items: [
+        { k: "d6a", time: "~10:00", cat: "move", title: ["Train: Wakefield Westgate → York", "火車：Wakefield Westgate → 約克"], desc: ["Direct, about 37–45 minutes, roughly hourly or better. Not booked yet: Advance fares (from about £4–7) are the cheapest; walk-up is about £16–20 each way. Exact Dec 7 times not checked.", "直達，約 37–45 分鐘，大約每小時一班或更密。尚未訂票：預售票（約 £4–7 起）最便宜；現場買約 £16–20 單程。12/7 實際班次尚未查。"], tags: ["train"], tbc: true, map: "Wakefield Westgate Station" },
+        { k: "d6b", time: "~10:45", cat: "move", title: ["York station → Bootham Bar", "約克車站 → Bootham Bar"], desc: ["A 10–15 minute walk over Lendal Bridge.", "走過 Lendal Bridge，約 10–15 分鐘。"], tags: ["walk"], map: "Bootham Bar York" },
+        { k: "d6c", time: "~11:00", cat: "sight", title: ["City Walls: Bootham Bar → Monk Bar", "城牆：Bootham Bar → Monk Bar"], desc: ["Free, 08:00 to dusk (about 15:30 in December); closed when icy or windy. This stretch has the best Minster views. About 30–45 minutes.", "免費，08:00 到天黑（十二月約 15:30）；結冰或強風時關閉。這一段看大教堂的視野最好。約 30–45 分鐘。"], tags: ["walk"], map: "Monk Bar York" },
+        { k: "d6d", time: "~12:00", cat: "sight", title: ["York Minster + Christmas Tree Festival", "約克大教堂＋聖誕樹節"], desc: ["Open Mon–Sat 09:30–16:00. £18 (Minster only) or £24 with the Central Tower (275 narrow steps, timed groups). The Christmas Tree Festival (28 Nov – 5 Jan, about 100 trees) is included. Check the day's calendar: services can close it at short notice.", "週一至週六 09:30–16:00 開放。僅大教堂 £18，含中央塔 £24（275 級狹窄階梯，分時段上塔）。聖誕樹節（11/28–1/5，約 100 棵樹）已含在門票內。請查當天行事曆：禮拜可能臨時關閉。"], tags: ["walk"], must: true, map: "York Minster",
+          story: { lead: ["A cathedral that has stood at the centre of northern Christianity since the 7th century", "從七世紀起就是英格蘭北部基督教中心的大教堂"],
+            body: [["York Minster's own website says that since the 7th century it has been at the centre of Christianity in the north of England.", "約克大教堂官網寫著：自七世紀起，它就是英格蘭北部基督教的中心。"],
+                   ["In December it also hosts the Christmas Tree Festival, with trees set among the stonework. The Central Tower climb costs a few pounds extra — decide on the day, depending on the weather.", "十二月這裡還有聖誕樹節，一棵棵樹布置在石造建築之間。登中央塔要另付幾英鎊——當天看天氣再決定。"]],
+            how: ["Arrive after the walls, around noon. Check the Minster's calendar for services before you buy a ticket.", "走完城牆後約中午到。買票前先看官網行事曆有沒有禮拜。"], stay: ["1–1.5 hours", "1–1.5 小時"],
+            src: [["York Minster — official website", "https://yorkminster.org/"]] } },
+        { k: "d6e", time: "~13:30", cat: "food", title: ["Lunch at Shambles Market food stalls", "Shambles Market 美食攤午餐"], desc: ["Cheap, quick and right next to the Shambles.", "便宜、快，就在 Shambles 旁邊。"], tags: ["walk"], map: "Shambles Market York" },
+        { k: "d6f", time: "~14:15", cat: "sight", title: ["The Shambles, snickelways and Stonegate", "Shambles、小巷與 Stonegate"], desc: ["Medieval lanes, busy at midday. Optional: JORVIK Viking Centre (£17.50, last admission about 16:00 in winter, pre-book a time slot).", "中世紀小巷，中午人多。選擇性：JORVIK 維京中心（£17.50，冬季約 16:00 最後入場，要預約時段）。"], tags: ["walk"], must: true, map: "The Shambles York",
+          story: { lead: ["Arguably the best-preserved medieval street in the world", "堪稱世界上保存最完整的中世紀街道"],
+            body: [["The Shambles is mentioned in the Domesday Book of 1086, and many of today's buildings date from the late 14th and 15th centuries. It was a street of butchers' shops: meat hung outside and was laid out on the shelves that are now the window-bottoms. Some of the original meat hooks are still on the shop fronts.", "Shambles 在 1086 年的《末日審判書》就已出現，現存的許多建築來自十四世紀末到十五世紀。這裡原本是肉販街：肉掛在店外，擺在如今變成櫥窗底部的架子上。有些店面上還留著當年的掛肉鉤。"],
+                   ["The overhanging timber-framed fronts are set so close that in places you can nearly touch both sides of the street. The name is thought to come from 'shammel', an Anglo-Saxon word for those shelves.", "懸挑的木框架房屋靠得很近，有些地方張開雙臂幾乎能碰到兩側。街名據信來自盎格魯撒克遜語的「shammel」，也就是那些架子。"]],
+            see: [["The meat hooks still attached to some shop fronts", "還掛在店面上的掛肉鉤"], ["The raised pavements on both sides, once a drain for the butchers", "兩側墊高的人行道——當年肉販用來沖洗的排水溝"]],
+            how: ["Go at midday for atmosphere but expect crowds; the snickelways (side lanes) and Stonegate are quieter.", "中午去最有氣氛但人多；旁邊的小巷（snickelway）和 Stonegate 比較安靜。"], stay: ["30–45 minutes", "30–45 分鐘"],
+            src: [["The History of York — The Shambles", "https://www.historyofyork.org.uk/themes/medieval/the-shambles"]] } },
+        { k: "d6g", time: "~15:45", cat: "sight", title: ["St Nicholas Fair lit up after dusk", "天黑後亮燈的 St Nicholas 聖誕市集"], desc: ["Open 10:30–19:00 (closed Tuesdays, which is why York is a Monday). Reviews say food is pricey; weekdays are calmer.", "10:30–19:00 營業（週二休市，所以約克選在週一）。評論說食物偏貴；平日比較不擠。"], tags: ["walk"], map: "St Nicholas Fair York" },
+        { k: "d6h", time: "~17:30", cat: "move", title: ["Walk back to York station → train to Wakefield", "走回約克車站 → 搭火車回 Wakefield"], desc: ["About 15 minutes to the station. Check the last trains if you stay later.", "走到車站約 15 分鐘。若待得更晚，要先查末班車。"], tags: ["walk", "train"], map: "York Railway Station" },
+      ],
+      tip: ["Rough cost for one: about £50–105 (≈ C$95–200) including train, Minster and food. Dusk is about 15:45 — do the walls and Minster first, and the lights at the end.", "一個人大約 £50–105（約 C$95–200），含火車、大教堂和餐費。約 15:45 天黑——先走城牆和大教堂，最後看燈。"] },
+    /* ---------------- Day 7 ---------------- */
+    { date: "2026-12-08", label: ["Open day", "自由日"], title: ["Day 7 · Open day — you choose", "Day 7・自由日——自己選"],
+      route: ["Around Wakefield / Leeds", "Wakefield／Leeds 一帶"], move: ["To be checked", "待查"], stay: ["Family in Wakefield", "Wakefield 的家人家"],
+      items: [
+        { k: "d7a", time: ["Idea A", "想法 A"], cat: "sight", pick: true, title: ["Ilkley Moor walk (Cow & Calf rocks)", "Ilkley Moor 健行（Cow & Calf 岩石）"], desc: ["Nature and walking are your top priority. About 28 minutes by train from Leeds; getting from Wakefield to Leeds first adds time (not checked). Daylight ends around 15:45, so walk late morning to early afternoon.", "自然與散步是你的第一優先。從 Leeds 搭火車約 28 分鐘；從 Wakefield 先到 Leeds 要多花時間（尚未查）。約 15:45 天黑，所以要在上午晚些到下午早些時走。"], tags: ["train", "walk"], tbc: true, map: "Ilkley Moor Cow and Calf Rocks" },
+        { k: "d7b", time: ["Idea B", "想法 B"], cat: "food", pick: true, title: ["Leeds Christmas Market + food", "Leeds 聖誕市集＋美食"], desc: ["City Square, 19 Nov – 23 Dec, free entry. Combine with a food stop in Leeds. Kirkstall Abbey is open Tue–Sun 10:00–16:00 (Give What You Can) if you want a gentle sight too.", "City Square，11/19–12/23，免費入場。可以搭配在 Leeds 吃點東西。想再看個景點的話，Kirkstall Abbey 週二至週日 10:00–16:00 開放（隨喜捐）。"], tags: ["train"], tbc: true, map: "Leeds Christmas Market City Square" },
+        { k: "d7c", time: ["Idea C", "想法 C"], cat: "sight", pick: true, title: ["Yorkshire Sculpture Park / The Hepworth Wakefield", "Yorkshire Sculpture Park／The Hepworth Wakefield"], desc: ["Close to Wakefield and fits nature plus a slow day. Winter hours and how to get there without a car are not checked yet.", "離 Wakefield 近，符合「自然＋悠閒」。冬季營業時間和沒有車怎麼去都還沒查。"], tags: ["car"], tbc: true, map: "Yorkshire Sculpture Park" },
+      ],
+      tip: ["A slow morning and one or two things only. York's market is closed on Tuesdays, so York stays on Monday. Tell us which idea you like and we'll turn it into a plan.", "悠閒的早晨，只排一兩件事。約克市集週二休市，所以約克留在週一。告訴我們你想選哪個，我們再排成行程。"] },
+    /* ---------------- Day 8 ---------------- */
+    { date: "2026-12-09", label: ["Home", "回家"], title: ["Day 8 · Back to Heathrow, home to Toronto", "Day 8・回希斯路，飛回多倫多"],
+      route: ["Wakefield → King's Cross → Heathrow → Toronto", "Wakefield → 國王十字 → 希斯路 → 多倫多"], move: ["LNER train, Piccadilly line, flight", "LNER 火車、Piccadilly 線、飛機"], stay: ["Home", "回到家"],
+      items: [
+        { k: "d8a", time: "~09:25", cat: "move", title: ["Family drops you at Wakefield Westgate", "家人載你到 Wakefield Westgate"], desc: ["Be at the station by about 09:25. Your train ticket is for one exact train.", "約 09:25 到車站。火車票只限搭那一班。"], tags: ["car"], map: "Wakefield Westgate Station" },
+        { k: "d8b", time: "09:53", cat: "move", title: ["LNER Wakefield Westgate → King's Cross", "LNER Wakefield Westgate → 國王十字"], desc: ["Booked, with a reserved seat. Arrives 11:53.", "已訂票並有指定座位。11:53 抵達。"], tags: ["train"], must: true, booked: true, map: "Wakefield Westgate Station" },
+        { k: "d8c", time: "~12:05", cat: "move", title: ["King's Cross → Heathrow T2&3", "國王十字 → 希斯路 T2&3"], desc: ["The Piccadilly line runs direct in about 55–60 minutes (£5.90 flat). Faster alternative: Thameslink to Farringdon, then the Elizabeth line (about 45 minutes, higher fare). You should be at the airport around 13:00–13:30.", "Piccadilly 線直達，約 55–60 分鐘（單一票價 £5.90）。較快的替代方案：Thameslink 到 Farringdon 再轉伊莉莎白線（約 45 分鐘，票價較高）。預計 13:00–13:30 到機場。"], tags: ["train"], map: "Heathrow Terminal 2" },
+        { k: "d8d", time: "~13:30", cat: "move", title: ["Heathrow Terminal 2", "希斯路 T2"], desc: ["Backpack only, so there's no bag drop. Check-in closes at 17:00.", "只有背包，不用託運。17:00 截止報到。"], tags: ["walk"] },
+        { k: "d8e", time: "18:00", cat: "move", title: ["AC 859 departs for Toronto", "AC 859 起飛前往多倫多"], desc: ["Lands at Toronto Terminal 1 at 21:05. Basic fare: no changes, so keep a comfortable buffer.", "21:05 抵達多倫多 T1。基本艙等不能改期，所以時間要抓寬鬆。"], tags: ["flight"], must: true, booked: true },
+      ],
+      tip: ["Thanks for coming along — see you next trip. 🇨🇦", "謝謝一路同行——下次旅行見。🇨🇦"] },
+  ],
+  todo: [
+    { k: "t1", t: ["UK ETA — one each (£20)", "UK ETA——每人一份（£20）"], note: ["Vita's is still to do: apply ASAP, approval can take up to 3 working days.", "Vita 還沒申請：請盡快，審批最長可能要 3 個工作天。"] },
+    { k: "t2", t: ["Check passports are valid for the whole trip", "確認護照在整趟旅程都有效"], note: ["", ""] },
+    { k: "t3", t: ["Travel insurance for both of you", "兩個人的旅遊保險"], note: ["Check credit-card cover first.", "先查信用卡附帶保障。"] },
+    { k: "t4", t: ["Book Wimbledon Museum & Tour, Dec 6, 12:00", "訂溫布頓博物館與導覽（12/6 12:00）"], note: ["bookings.wimbledon.com — save the ticket offline; ask about the backpack policy.", "bookings.wimbledon.com——票存成離線檔；順便問背包規定。"] },
+    { k: "t5", t: ["Book the York train for Dec 7", "訂 12/7 去約克的火車"], note: ["Advance fares are cheapest; check times first.", "預售票最便宜；先查班次。"] },
+    { k: "t6", t: ["Vita's UK SIM", "Vita 的英國 SIM"], note: ["Order so it arrives by Dec 1, or buy at Heathrow / in London.", "訂購時要能在 12/1 前到貨，或到希斯路／倫敦市區買。"] },
+    { k: "t7", t: ["Test Jason's UK SIM when it arrives", "收到 Jason 的英國 SIM 後測試"], note: ["Is the phone unlocked? Data covers Dec 3–9? Hotspot allowed?", "手機有解鎖嗎？流量涵蓋 12/3–12/9 嗎？可以開熱點嗎？"] },
+    { k: "t8", t: ["Move 2FA to an authenticator app", "雙重驗證改用驗證器 app"], note: ["Your Canadian number is off while the UK SIM is in.", "插英國 SIM 時，加拿大號碼收不到簡訊。"] },
+    { k: "t9", t: ["Bank travel notice + a no-FX-fee card", "通知銀行出國＋備一張免外幣手續費的卡"], note: ["Contactless card or phone for each person.", "每人一張感應卡或手機。"] },
+    { k: "t10", t: ["Download TfL Go and offline Google Maps", "下載 TfL Go 和離線 Google 地圖"], note: ["Check planned works for Dec 3–6 on Tue Dec 1.", "12/1 星期二查 12/3–12/6 的施工資訊。"] },
+    { k: "t11", t: ["Save every ticket offline on both phones", "把所有票券存成離線檔，兩支手機都要有"], note: ["Flights, hotel, British Museum, show, Blacklock, Wimbledon, LNER.", "機票、飯店、大英博物館、劇票、Blacklock、溫布頓、LNER。"] },
+    { k: "t12", t: ["Confirm the Blacklock time", "確認 Blacklock 的訂位時間"], note: ["Booked for 3 on Fri Dec 4, about 18:30.", "12/4 星期五訂了 3 位，約 18:30。"] },
+    { k: "t13", t: ["Add Vita's flight details", "補上 Vita 的回程航班資訊"], note: ["Airline, terminal and flight number.", "航空公司、航廈與航班編號。"] },
+    { k: "t14", t: ["Re-check Changing the Guard for Dec 4", "再查 12/4 衛兵交接是否舉行"], note: ["Household Division calendar, a week before.", "出發前一週查近衛師日曆。"] },
+    { k: "t15", t: ["Check the first Sunday Elizabeth line train (Dec 6)", "查 12/6 星期日伊莉莎白線首班車"], note: ["Vita must be at Heathrow by about 08:00.", "Vita 約 08:00 要到希斯路。"] },
+    { k: "t16", t: ["Pack: waterproof jacket, grippy shoes, warm layers", "打包：防水外套、防滑鞋、保暖衣物"], note: ["3–9 °C, drizzly, dark by about 16:00. UK Type G adapter, power bank, SIM ejector.", "約 3–9 °C、有毛毛雨、約 16:00 天黑。英規 G 型轉接頭、行動電源、退卡針。"] },
+    { k: "t17", t: ["A small gift for your auntie and nephew", "帶給阿姨和外甥的小禮物"], note: ["", ""] },
+  ],
+  stays: [
+    { name: "Hotel Xanadu", nights: ["Dec 3 – 6 (3 nights)", "12/03–12/06（3 晚）"], address: ["Ealing, west London — about a 7-minute walk to Ealing Broadway station", "倫敦西部 Ealing——走路約 7 分鐘到 Ealing Broadway 站"], checkin: "14:00", checkout: ["11:00 (you plan to leave about 10:00 on Dec 6)", "11:00（12/6 預計約 10:00 離開）"], map: "Hotel Xanadu Ealing London",
+      note: ["24-hour front desk and luggage storage, so a late arrival after the show is fine. Elizabeth line to Tottenham Court Road takes about 14–18 minutes. Breakfast buffet is about £17.50 each (optional).", "24 小時櫃檯、有行李寄存，看完劇晚回來沒問題。伊莉莎白線到 Tottenham Court Road 約 14–18 分鐘。自助早餐每人約 £17.50（可選）。"] },
+    { name: ["Family in Wakefield", "Wakefield 的家人家"], nights: ["Dec 6 – 9", "12/06–12/09"], address: ["Close to Wakefield Westgate station (address kept private)", "靠近 Wakefield Westgate 車站（地址不公開）"], checkin: "—", checkout: ["Family drives you to the station on Dec 9 morning", "12/9 早上家人載你去車站"], map: "Wakefield Westgate Station",
+      note: ["No hotel needed. No London stay on Dec 9 either — you go straight to Heathrow.", "不用訂飯店。12/9 也不用在倫敦過夜——直接去希斯路。"] },
+  ],
+  expense: { url: "https://docs.google.com/spreadsheets/d/132PMbl9Ev1OHehuwi6tHwI_Dnsw3t8-IAWRGz4NYFO4/edit", label: ["💷 Add or view spending", "💷 記帳／看旅費"] },
+  credit: { text: "Made with the trip-guide skill", url: "https://github.com/Joanne9N/trip-guide-skill" },
+};
+
+/* 首頁插圖：Elizabeth Tower、紅色雙層巴士、聖誕燈串（深藍夜空） */
+const HERO_SVG = (() => {
+  const wave = x => 27 + 9 * Math.sin(x / 360 * Math.PI * 4);
+  const pts = []; for (let x = 0; x <= 360; x += 8) pts.push(`${x} ${wave(x).toFixed(1)}`);
+  const bulbs = [20, 60, 100, 140, 180, 220, 260, 300, 340].map((x, i) => {
+    const y = (wave(x) + 5).toFixed(1), c = ["f1", "f2", "f4", "f1"][i % 4];
+    return `<g class="${i % 2 ? "twinkle" : ""}" ${i % 2 ? `style="animation-delay:-${i * 0.3}s"` : ""}><circle class="${c}" cx="${x}" cy="${y}" r="4.5"/><circle class="k" cx="${x}" cy="${y}" r="4.5"/></g>`;
+  }).join("");
+  const stars = [[28, 70], [52, 96], [140, 80], [176, 50], [250, 60], [330, 100], [214, 96]].map(([x, y], i) =>
+    `<circle class="fp twinkle" style="animation-delay:-${i * 0.4}s" cx="${x}" cy="${y}" r="1.6"/>`).join("");
+  return `
+<svg class="ill" viewBox="0 0 360 200" role="img" aria-label="Elizabeth Tower, a red double-decker bus and Christmas lights over London">
+  <rect class="f3" x="0" y="0" width="360" height="200"/>
+  ${stars}
+  <circle class="f2 sun" cx="304" cy="76" r="16"/><circle class="k" cx="304" cy="76" r="16" style="stroke-width:0"/>
+  <path class="k" d="M${pts.join(" L")}" style="stroke:#E9DFC9;stroke-width:1.6"/>
+  ${bulbs}
+  <g class="drift"><path class="fp" d="M150 112h46a12 12 0 0 0-22-10a14 14 0 0 0-24 10z" style="opacity:.9"/></g>
+  <g class="drift" style="animation-delay:-3s"><path class="fp" d="M248 118h38a10 10 0 0 0-18-8a12 12 0 0 0-20 8z" style="opacity:.9"/></g>
+  <rect class="f2" x="106" y="146" width="98" height="36"/><rect class="k" x="106" y="146" width="98" height="36"/>
+  <g class="fi"><rect x="116" y="156" width="6" height="12" rx="3"/><rect x="132" y="156" width="6" height="12" rx="3"/><rect x="148" y="156" width="6" height="12" rx="3"/><rect x="164" y="156" width="6" height="12" rx="3"/><rect x="180" y="156" width="6" height="12" rx="3"/></g>
+  <path class="f1" d="M186 134h16v12h-16z"/><path class="f1" d="M184 134l10-16l10 16z"/><path class="k" d="M184 134l10-16l10 16z"/>
+  <rect class="f2" x="72" y="70" width="32" height="112"/><rect class="k" x="72" y="70" width="32" height="112"/>
+  <path class="k" d="M72 112h32M72 142h32"/>
+  <g class="fi"><rect x="84" y="120" width="8" height="14" rx="4"/><rect x="84" y="150" width="8" height="14" rx="4"/></g>
+  <rect class="f2" x="66" y="44" width="44" height="34"/><rect class="k" x="66" y="44" width="44" height="34"/>
+  <circle class="fp" cx="88" cy="61" r="13"/><circle class="k" cx="88" cy="61" r="13"/>
+  <path class="k" d="M88 61V52M88 61l6 4"/>
+  <path class="f1" d="M62 44L88 14l26 30z"/><path class="k" d="M62 44L88 14l26 30z"/><path class="k" d="M88 14V6"/>
+  <g class="ride">
+    <rect class="f1" x="222" y="132" width="94" height="42" rx="7"/><rect class="k" x="222" y="132" width="94" height="42" rx="7"/>
+    <path class="k" d="M222 152h94"/>
+    <g class="fp"><rect x="230" y="138" width="12" height="10" rx="2"/><rect x="246" y="138" width="12" height="10" rx="2"/><rect x="262" y="138" width="12" height="10" rx="2"/><rect x="278" y="138" width="12" height="10" rx="2"/><rect x="294" y="138" width="14" height="10" rx="2"/>
+      <rect x="230" y="157" width="12" height="10" rx="2"/><rect x="246" y="157" width="12" height="10" rx="2"/><rect x="262" y="157" width="12" height="10" rx="2"/><rect x="278" y="157" width="12" height="10" rx="2"/><rect x="294" y="157" width="14" height="10" rx="2"/></g>
+    <circle class="fi" cx="246" cy="176" r="7"/><circle class="fp" cx="246" cy="176" r="2.5"/>
+    <circle class="fi" cx="294" cy="176" r="7"/><circle class="fp" cx="294" cy="176" r="2.5"/>
+  </g>
+  <rect class="f4" x="0" y="182" width="360" height="18"/><path class="k" d="M0 182h360"/>
+</svg>`;
+})();
+
+/* =========================================================
+   以下是程式（已加入雙語切換）/ Program (bilingual toggle added)
+   ========================================================= */
+const THEMES = [["picturebook","🎨 繪本"],["tropical","🌴 熱帶"],["scrapbook","📒 手帳"],["boarding","🎫 登機證"],["glass","🫧 玻璃"],["magazine","📰 雜誌"],["poem","🌅 拾光"]];
+const FONTS = {
+  picturebook:"Huninn", tropical:"Chiron+GoRound+TC:wght@400;700;800", scrapbook:"LXGW+WenKai+TC:wght@400;700",
+  boarding:"Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&family=Space+Mono:wght@700",
+  glass:"Noto+Sans+TC:wght@400;700;800", magazine:"Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900",
+  poem:"Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@500",
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(TRIP.key + ":" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(TRIP.key + ":" + k, JSON.stringify(v)); }catch(e){} },
+};
+const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+/* ---------- 雙語：每段文字都是 ["English","中文"]；沒有翻譯的字串（例如時間、航班號）原樣顯示 ---------- */
+let LANG = store.get("lang", "both");
+if (!["both", "en", "zh"].includes(LANG)) LANG = "both";
+const isBi = x => Array.isArray(x) && x.length === 2 && typeof x[0] === "string" && typeof x[1] === "string";
+const T  = x => !isBi(x) ? esc(x) : LANG === "en" ? esc(x[0]) : LANG === "zh" ? esc(x[1]) : `${esc(x[0])}<span class="zh">${esc(x[1])}</span>`;   // 區塊：中文在下一行
+const lead = s => (s.match(/^[^\p{L}\p{N}\s]+\s*/u) || [""])[0];   // 開頭的 emoji（兩種語言都有時只顯示一次）
+const Ti = x => {   // 行內：中文接在後面
+  if (!isBi(x)) return esc(x);
+  if (LANG === "en") return esc(x[0]);
+  if (LANG === "zh") return esc(x[1]);
+  const a = lead(x[0]);
+  if (a && /\p{Extended_Pictographic}/u.test(a) && a === lead(x[1])) return `${esc(a)}${esc(x[0].slice(a.length))} <span class="zhi">${esc(x[1].slice(a.length))}</span>`;
+  return `${esc(x[0])} <span class="zhi">${esc(x[1])}</span>`;
+};
+const Tp = x => !isBi(x) ? String(x ?? "") : LANG === "en" ? x[0] : LANG === "zh" ? x[1] : `${x[0]} / ${x[1]}`;                                // 純文字
+const U = {
+  home:["Home","首頁"], prep:["Prep","準備"], flights:["Flights","航班"], days:["Plan","行程"], list:["Checklist","清單"], stay:["Stay","住宿"],
+  untilDep:["Days until departure","距離出發還有"], dayUnit:["days","天"], ongoing:["Trip in progress","旅程進行中"], over:["The trip is over — thanks for coming along 🎉","旅程已經結束，謝謝你們 🎉"],
+  all:["All","全部"], must:["Must","必去"], pick:["Your call","待決定"], skip:["Can skip","可略過"], tbc:["To confirm","待確認"], booked:["Booked ✓","已訂 ✓"],
+  getting:["Getting around","交通"], sleep:["Sleeping","住宿"], prevDay:["Previous day","前一天"], nextDay:["Next day","下一天"], tipLabel:["Traveller's note","旅人提醒"],
+  storyKicker:["📖 Spot story","📖 景點故事"], seeLabel:["👀 Must-see","👀 必看"], howLabel:["🧭 How to enjoy it","🧭 怎麼玩"], stayFor:["⏱️ Suggested time","⏱️ 建議停留"], factLabel:["💡 Did you know","💡 小知識"], srcLabel:["Sources","資料來源"],
+  openMap:["📍 Google Maps","📍 Google 地圖"], mapBtn:["📍 Open map","📍 開地圖"], close:["Close","關閉"],
+  todoTitle:["Before-you-go checklist","出發前待辦"], done:["done","完成"], localOnly:["saved only on your own phone","只存在你自己的手機裡"],
+  dDates:["Dates","日期"], dIn:["Check-in","入住"], dOut:["Check-out","退房"], dWhere:["Where","地點"], after:["after","之後"],
+  prepTitle:["Before You Go","出發前準備"], flightsTitle:["Flights","航班"], planTitle:["Day by day","每日行程"], stayTitle:["Where you're staying","住宿"],
+  lang:["Language","語言"],
+  spend:["Spend","旅費"], addShort:["Add","記一筆"],
+  fEdit:["Edit expense","編輯記錄"], fSaveChanges:["Save changes","儲存修改"], delQ:["Delete this entry?","刪除這筆記錄？"], yes:["Delete","刪除"], no:["Cancel","取消"],
+  rowHint:["Tap an entry to edit it · 🗑 to delete","點一筆記錄可編輯 · 🗑 刪除"], eNeedSync:["Editing a saved entry needs the sync to be set up and online.","編輯已儲存的記錄需要先設定同步並連上網路。"],
+};
+const TAG = {
+  walk:["🚶 Walk","🚶 步行"], train:["🚇 Tube / Train","🚇 地鐵／火車"], bus:["🚌 Bus","🚌 巴士"], car:["🚕 Car / Taxi","🚕 汽車／計程車"], flight:["✈️ Flight","✈️ 飛機"],
+};
+
+function setTheme(t){
+  if (!FONTS[t]) t = "picturebook";
+  document.documentElement.dataset.theme = t;
+  document.getElementById("font-link").href = "https://fonts.googleapis.com/css2?family=" + FONTS[t] + "&display=swap";
+  if (t === "glass" && PHOTO) document.body.style.setProperty("--photo", `linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.15)),url("${encodeURI(PHOTO)}") center/cover`);
+  document.querySelectorAll(".switcher button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+}
+
+// 目的地時間的「今天」；網址加 ?now=2026-12-04T10:00 可以模擬
+function nowLocal(){
+  const q = new URLSearchParams(location.search).get("now");
+  if (q && !isNaN(Date.parse(q))) return q.slice(0, 10);
+  try { return new Intl.DateTimeFormat("en-CA", { timeZone: TRIP.tz }).format(new Date()); }
+  catch(e){ return new Date().toISOString().slice(0, 10); }
+}
+const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+
+function renderNav(){
+  const links = [["home", U.home], ["prep", U.prep], ["flights", U.flights], ["days", U.days], ["spend", U.spend], ["list", U.list], ["stay", U.stay]];
+  document.getElementById("topnav").innerHTML = `<span class="brand">${esc(TRIP.short)}</span>` +
+    links.map(([id, n]) => `<a href="#${id}" data-id="${id}">${T(n)}</a>`).join("");
+  document.getElementById("fab").innerHTML = `＋ ${Ti(U.addShort)}`;
+  document.getElementById("langfab").innerHTML = `<button data-lang="both" class="${LANG === "both" ? "on" : ""}" aria-label="English and 中文">EN+中</button><button data-lang="en" class="${LANG === "en" ? "on" : ""}">EN</button><button data-lang="zh" class="${LANG === "zh" ? "on" : ""}">中</button>`;
+  document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "en";
+}
+
+function renderHome(){
+  const today = nowLocal(), d = dayDiff(today, TRIP.start), n = dayDiff(TRIP.start, today) + 1, total = dayDiff(TRIP.start, TRIP.end) + 1;
+  let count;
+  if (d > 0) count = `<span class="muted">${Ti(U.untilDep)}</span><span class="n">${d}</span><span class="muted">${Ti(U.dayUnit)}</span>`;
+  else if (n >= 1 && n <= total) count = `<span class="muted">${Ti(U.ongoing)}</span><span class="n">Day ${n}</span><span class="muted">/ ${total}</span>`;
+  else count = `<span class="muted">${Ti(U.over)}</span>`;
+  document.getElementById("home-in").innerHTML = `
+    <div class="hero-art">${HERO_SVG}</div>
+    <div class="kicker">${esc(TRIP.kicker)}</div>
+    <h1>${T(TRIP.title)}</h1>
+    <p class="sub">${T(TRIP.dates)}</p>
+    <div class="stats">${TRIP.stats.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${T(s)}</span></div>`).join("")}</div>
+    <div class="card"><div class="count">${count}</div><p class="intro">${T(TRIP.intro)}</p></div>
+    <div class="btns" style="margin-top:14px"><a class="btn main" href="#spend">${Ti(TRIP.expense.label)}</a></div>`;
+}
+
+function renderPrep(){
+  const p = TRIP.prep;
+  document.getElementById("prep").innerHTML = `
+    <h2>🛂 ${T(p.title)}</h2>
+    <p>${T(p.lead)}</p>
+    <div class="card"><ol class="steps">${p.steps.map(([t, d], i) => `<li class="step"><span class="no">${i + 1}</span><div><b>${T(t)}</b><p>${T(d)}</p></div></li>`).join("")}</ol></div>
+    <div class="fees">${p.fees.map(([b, s]) => `<div class="card fee"><b>${esc(b)}</b><span>${T(s)}</span></div>`).join("")}</div>
+    <p class="muted">${T(p.note)}</p>
+    <div class="btns">${p.links.map(([t, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${Ti(t)} ↗</a>`).join("")}</div>`;
+}
+
+function renderFlights(){
+  document.getElementById("flights").innerHTML = `<h2>✈️ ${T(U.flightsTitle)}</h2>` + TRIP.flights.map(f => `
+    <div class="card ticket">
+      <div class="fl-h"><span class="tag ${f.must ? "must" : "train"}">${Ti(f.dir)}</span><b>${Ti(f.date)}</b><span class="muted">${Ti(f.airline)} <span class="mono">${esc(f.no)}</span></span></div>
+      <div class="fl-route">
+        <div><div class="fl-code">${esc(f.from)}</div><div class="fl-time">${esc(f.dep)}</div><div class="fl-sub">${T(f.fromCity)}</div></div>
+        <div class="fl-mid">✈︎<small>${T(f.dur)}</small></div>
+        <div class="fl-r"><div class="fl-code">${esc(f.to)}</div><div class="fl-time">${esc(f.arr)}</div><div class="fl-sub">${T(f.toCity)}</div></div>
+      </div>
+      <div class="perf"></div>
+      <div class="muted">${T(f.note)}</div>
+    </div>`).join("");
+}
+
+let curDay = 0, curCat = "all";
+/* ---------- 📖 景點故事 ---------- */
+const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
+function storyHTML(it, list, di){
+  const s = it.story, have = list.filter(x => x.story), i = have.indexOf(it), prev = have[i - 1], next = have[i + 1];
+  const nav = x => x ? `<button class="btn" data-story="${di}|${esc(x.k)}">${x === prev ? "← " : ""}${esc(Tp(x.title))}${x === next ? " →" : ""}</button>` : "<span></span>";
+  const src = (s.src || []).filter(([, u]) => safeUrl(u));
+  return `<article class="story">
+    <div class="story-kicker">${Ti(U.storyKicker)}</div>
+    <h3>${T(it.title)}</h3>
+    ${s.lead ? `<p class="story-lead">${T(s.lead)}</p>` : ""}
+    ${(s.body || []).map(p => `<p>${T(p)}</p>`).join("")}
+    ${s.see?.length ? `<h4>${Ti(U.seeLabel)}</h4><ol class="story-see">${s.see.map(x => `<li>${T(x)}</li>`).join("")}</ol>` : ""}
+    ${s.how ? `<h4>${Ti(U.howLabel)}</h4><p>${T(s.how)}</p>` : ""}
+    ${s.stay ? `<p class="story-meta">${Ti(U.stayFor)}｜${Ti(s.stay)}</p>` : ""}
+    ${s.fact ? `<div class="story-fact"><b>${Ti(U.factLabel)}</b>　${T(s.fact)}</div>` : ""}
+    ${src.length ? `<p class="story-src">${Ti(U.srcLabel)}：${src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("、")}</p>` : ""}
+    ${have.length > 1 ? `<div class="story-nav">${nav(prev)}${nav(next)}</div>` : ""}
+  </article>`;
+}
+function openStory(di, k){
+  const list = TRIP.days[di].items, it = list.find(x => String(x.k) === String(k));
+  if (!it?.story) return;
+  const sh = document.getElementById("sheet"), box = sh.querySelector(".sheet-in");
+  box.innerHTML = `<button class="sheet-x" data-close aria-label="Close">✕</button>${storyHTML(it, list, di)}`;
+  box.scrollTop = 0; sh.classList.add("on"); document.body.style.overflow = "hidden";
+}
+function closeStory(){ document.getElementById("sheet").classList.remove("on"); document.body.style.overflow = ""; }
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeStory(); closeAdd(); } });
+document.addEventListener("input", e => {
+  if (e.target.id === "f-amount") { const v = parseFloat(e.target.value) || 0; document.getElementById("f-cad").textContent = "≈ " + cadStr(v, SP.rate); document.getElementById("f-err").textContent = ""; }
+});
+
+function flagTags(it){
+  return (it.must ? `<span class="tag must">${Ti(U.must)}</span> ` : "") + (it.booked ? `<span class="tag ok">${Ti(U.booked)}</span> ` : "") +
+         (it.pick ? `<span class="tag pick">${Ti(U.pick)}</span> ` : "") + (it.tbc ? `<span class="tag tbc">${Ti(U.tbc)}</span> ` : "") + (it.skip ? `<span class="tag skip">${Ti(U.skip)}</span> ` : "");
+}
+function renderDays(first){
+  const today = nowLocal(), el = document.getElementById("days");
+  if (first) {
+    const i = TRIP.days.findIndex(d => d.date === today);
+    curDay = i >= 0 ? i : 0;
+  }
+  const day = TRIP.days[curDay];
+  const chips = TRIP.days.map((d, i) => `<button class="day-chip${i === curDay ? " on" : ""}${d.date === today ? " today" : ""}" data-i="${i}"><b>Day ${i + 1}</b><span>${T(d.label)}</span></button>`).join("");
+  const filters = [["all", U.all], ...TRIP.cats].map(([k, n]) => `<button data-c="${k}" class="${k === curCat ? "on" : ""}">${Ti(n)}</button>`).join("");
+  const items = day.items.map(it => `
+    <li class="item${curCat !== "all" && it.cat !== curCat ? " hide" : ""}">
+      <div class="t">${T(it.time)}</div>
+      <div class="card box">
+        <h4>${T(it.title)}</h4>
+        ${flagTags(it) ? `<div class="flags">${flagTags(it)}</div>` : ""}
+        ${it.desc ? `<p>${T(it.desc)}</p>` : ""}
+        ${it.tags?.length ? `<div class="tags">${it.tags.map(t => `<span class="tag ${esc(t)}">${Ti(TAG[t] || t)}</span>`).join("")}</div>` : ""}
+        ${it.map || it.story ? `<div class="acts">${it.story ? `<button class="story-btn" data-story="${curDay}|${esc(it.k)}">${Ti(U.storyKicker)}</button>` : ""}${it.map ? `<a class="map" href="${mapUrl(it.map)}" target="_blank" rel="noopener">${Ti(U.openMap)}</a>` : ""}</div>` : ""}
+      </div>
+    </li>`).join("");
+  el.innerHTML = `
+    <h2>🗓️ ${T(U.planTitle)}</h2>
+    <div class="days" id="daychips">${chips}</div>
+    <div class="filters" id="catf">${filters}</div>
+    <div id="daybody" class="${first ? "" : "boing"}">
+      <div class="card day-head">
+        <h3>${T(day.title)}</h3>
+        <div class="muted">${T(day.route)}</div>
+        <div class="day-meta"><span>🚇 ${Ti(U.getting)}｜${Ti(day.move)}</span><span>🛏️ ${Ti(U.sleep)}｜${Ti(day.stay)}</span></div>
+      </div>
+      <ol class="tl">${items}</ol>
+      ${day.tip ? `<div class="tipbox"><b>${Ti(U.tipLabel)}</b>　${T(day.tip)}</div>` : ""}
+      <div class="daynav">
+        <button class="btn" data-go="-1" ${curDay === 0 ? "disabled" : ""}>← ${Ti(U.prevDay)}</button>
+        <button class="btn" data-go="1" ${curDay === TRIP.days.length - 1 ? "disabled" : ""}>${Ti(U.nextDay)} →</button>
+      </div>
+    </div>`;
+  // 只左右捲動日期列，不要讓整頁跳走
+  const row = el.querySelector("#daychips"), on = row.querySelector(".day-chip.on");
+  if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+}
+document.addEventListener("click", e => {
+  const lg = e.target.closest("[data-lang]");
+  if (lg) { LANG = lg.dataset.lang; store.set("lang", LANG); closeStory(); closeAdd(); renderAll(false); return; }
+  /* --- 旅費 --- */
+  const t = e.target;
+  if (t.closest("#fab")) return openAdd();
+  if (t.closest("[data-close-add]") || t.id === "addsheet") return closeAdd();
+  if (t.closest("[data-sp-cfg]")) return openCfg();
+  if (t.closest("[data-sp-sync]")) return spSync();
+  if (t.closest("[data-sp-all]")) { SP.all = !SP.all; return renderSpend(); }
+  const del = t.closest("[data-del]"); if (del) { SP.confirmDel = del.dataset.del; return renderSpend(); }
+  if (t.closest("[data-del-no]")) { SP.confirmDel = null; return renderSpend(); }
+  const yes = t.closest("[data-del-yes]"); if (yes) return spDelete(yes.dataset.delYes);
+  const ed = t.closest("[data-edit]"); if (ed) { const row = spRows().find(x => x.id === ed.dataset.edit); if (row) return openAdd(row); }
+  const fc = t.closest("[data-cat]"), fp = t.closest("[data-paid]"), fs = t.closest("[data-split]"), fm = t.closest("[data-me]");
+  if (fc && FORM) { FORM.cat = fc.dataset.cat; document.querySelectorAll("#f-cats button").forEach(b => b.classList.toggle("on", b === fc)); return; }
+  if (fp && FORM) { FORM.paid = fp.dataset.paid; document.querySelectorAll("#f-paid button").forEach(b => b.classList.toggle("on", b === fp)); return; }
+  if (fs && FORM) { FORM.split = fs.dataset.split; document.querySelectorAll("#f-split button").forEach(b => b.classList.toggle("on", b === fs)); return; }
+  if (fm) { document.querySelectorAll("#c-me button").forEach(b => b.classList.toggle("on", b === fm)); return; }
+  if (t.closest("#f-save")) return saveExpense();
+  if (t.closest("#c-test") || t.closest("#c-save")) {
+    const save = !!t.closest("#c-save"), msg = document.getElementById("c-msg");
+    const cfg = { url: document.getElementById("c-url").value.trim(), pass: document.getElementById("c-pass").value, me: (document.querySelector("#c-me .on") || {}).dataset?.me || "Jason" };
+    if (save && !cfg.url && !cfg.pass) { store.set("spend_cfg", { me: cfg.me }); store.set("spend_me", cfg.me); closeAdd(); renderSpend(); return; }
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(cfg.url)) { msg.className = "f-err"; msg.innerHTML = T(U.eUrl); return; }
+    if (!cfg.pass) { msg.className = "f-err"; msg.innerHTML = T(U.eAuth); return; }
+    msg.className = "f-ok"; msg.textContent = "…";
+    spApi("list", {}, cfg).then(j => {
+      msg.className = "f-ok"; msg.innerHTML = `${Ti(U.cfgOk)} ${j.rows.length} ${Ti(U.cfgEntries)}`;
+      if (save) { store.set("spend_cfg", cfg); store.set("spend_me", cfg.me); setTimeout(() => { closeAdd(); spSync(); }, 700); }
+    }).catch(err => { const raw = String(err.message || err); msg.className = "f-err"; msg.innerHTML = `${T(errText(raw))}<small style="display:block;font-weight:400;opacity:.7;margin-top:4px">${esc(raw.slice(0, 120))}</small>`; });
+    return;
+  }
+  const st = e.target.closest("[data-story]");
+  if (st) { const [di, k] = st.dataset.story.split("|"); return openStory(+di, k); }
+  if (e.target.closest("[data-close]") || e.target.id === "sheet") return closeStory();
+  const chip = e.target.closest(".day-chip"), go = e.target.closest("[data-go]"), cat = e.target.closest("#catf button"), sw = e.target.closest(".switcher button");
+  if (chip) { curDay = +chip.dataset.i; renderDays(); }
+  else if (go) { curDay = Math.min(TRIP.days.length - 1, Math.max(0, curDay + +go.dataset.go)); renderDays(); document.getElementById("days").scrollIntoView({ block: "start" }); }
+  else if (cat) { curCat = cat.dataset.c; renderDays(); }
+  else if (sw) { setTheme(sw.dataset.t); try { history.replaceState(null, "", "?theme=" + sw.dataset.t + location.hash); } catch(e){} }
+});
+
+function renderList(){
+  const done = store.get("todo", []);
+  const n = TRIP.todo.filter(t => done.includes(t.k)).length;
+  document.getElementById("list").innerHTML = `
+    <h2>✅ ${T(U.todoTitle)}</h2>
+    <div class="card">
+      <div class="muted">${n} / ${TRIP.todo.length} ${Ti(U.done)}（${Ti(U.localOnly)}）</div>
+      <div class="progress"><i style="width:${TRIP.todo.length ? n / TRIP.todo.length * 100 : 0}%"></i></div>
+      ${TRIP.todo.map(t => `<label class="check${done.includes(t.k) ? " done" : ""}"><input type="checkbox" data-k="${esc(t.k)}" ${done.includes(t.k) ? "checked" : ""}><span>${T(t.t)}${t.note && t.note[0] ? `<small>${T(t.note)}</small>` : ""}</span></label>`).join("")}
+    </div>`;
+}
+document.addEventListener("change", e => {
+  if (e.target.id === "sp-rate") return spSetRate(e.target.value);
+  const k = e.target.dataset?.k; if (!k) return;
+  let done = store.get("todo", []);
+  done = e.target.checked ? [...new Set([...done, k])] : done.filter(x => x !== k);
+  store.set("todo", done); renderList();
+});
+
+function renderStay(){
+  document.getElementById("stay").innerHTML = `<h2>🛏️ ${T(U.stayTitle)}</h2>` + TRIP.stays.map(s => `
+    <div class="card">
+      <h3>${T(s.name)}</h3>
+      <dl class="kv"><dt>${T(U.dDates)}</dt><dd>${T(s.nights)}</dd><dt>${T(U.dIn)}</dt><dd>${T(s.checkin)}</dd><dt>${T(U.dOut)}</dt><dd>${T(s.checkout)}</dd><dt>${T(U.dWhere)}</dt><dd>${T(s.address)}</dd></dl>
+      ${s.note ? `<p class="muted">${T(s.note)}</p>` : ""}
+      <div class="btns"><a class="btn main" href="${mapUrl(s.map)}" target="_blank" rel="noopener">${Ti(U.mapBtn)}</a></div>
+    </div>`).join("");
+}
+
+function renderFoot(){
+  const c = TRIP.credit;
+  document.getElementById("foot").innerHTML = `${T(TRIP.tzNote)}<br>${c?.text ? (c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.text)}</a>` : esc(c.text)) : ""}`;
+}
+
+// 捲動時標示目前在哪一區
+function watchNav(){
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) document.querySelectorAll(".topbar a").forEach(a => a.classList.toggle("on", a.dataset.id === en.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+}
+
+/* =========================================================
+   💷 旅費 / Spending — 在手冊裡記帳，經 Google Apps Script 寫進同一份 Google 試算表
+   沒設定同步時：記錄先存在這支手機（⏳），設定好之後會自動補送。
+   同步網址和密碼只存在各自手機的瀏覽器裡，不寫在這個檔案內。
+   ========================================================= */
+const CATS_X = [
+  { k: "food", sheet: "Food 吃喝", icon: "🍽️", n: ["Food", "吃喝"] },
+  { k: "transport", sheet: "Transport 交通", icon: "🚇", n: ["Transport", "交通"] },
+  { k: "tickets", sheet: "Tickets 門票", icon: "🎟️", n: ["Tickets", "門票"] },
+  { k: "shopping", sheet: "Shopping 購物", icon: "🛍️", n: ["Shopping", "購物"] },
+  { k: "other", sheet: "Other 其他", icon: "✨", n: ["Other", "其他"] },
+];
+const SPLITS_X = [["Split 50/50", ["Split 50/50", "平分"]], ["Jason only", ["Jason only", "Jason 自己"]], ["Vita only", ["Vita only", "Vita 自己"]]];
+const DEFAULT_RATE = 1.88;
+const catBy = s => CATS_X.find(c => c.sheet === s) || CATS_X[4];
+const splitName = s => (SPLITS_X.find(x => x[0] === s) || [s, s])[1];
+const gbp = n => "£" + (Math.round(n * 100) / 100).toFixed(2);
+const cadStr = (n, r) => "C$" + (Math.round(n * r * 100) / 100).toFixed(2);
+const uid = () => ((crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2)) + "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 40).padEnd(8, "0");
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmtD = s => { const p = String(s).split("-"); if (p.length < 3) return esc(s); return LANG === "zh" ? `${+p[1]}/${+p[2]}` : `${MONTHS[+p[1] - 1] || ""} ${+p[2]}`; };
+
+Object.assign(U, {
+  spTitle:["Trip spending","旅費"], spLead:["Tap ＋ Add to log a payment. Everything lands in the shared Google Sheet.","按「＋ 記一筆」記帳，所有記錄都會進同一份 Google 試算表。"],
+  total:["Total spent","總支出"], paidSoFar:["Paid so far","目前實付"], paid:["paid","付了"], ownShare:["own share","應分攤"],
+  allSquare:["All square ✓","已結清 ✓"], owes:["owes","要付給"], rateLbl:["Rate: £1 =","匯率：£1 ="], budgetLeft:["left of budget","預算剩餘"],
+  byCat:["By category","各類別"], recent:["Recent","最近記錄"], showAll:["Show all","顯示全部"], showLess:["Show fewer","收合"], none:["Nothing logged yet.","還沒有記錄。"],
+  openSheet:["Open the Google Sheet ↗","開啟 Google 試算表 ↗"], settings:["⚙︎ Sync setup","⚙︎ 同步設定"], syncNow:["↻ Sync now","↻ 立即同步"],
+  stLocal:["Saved on this phone only","只存在這支手機"], stOk:["Synced","已同步"], stSyncing:["Syncing…","同步中…"], stErr:["Can't reach the sheet","連不上試算表"], stWait:["waiting to sync","等待同步"],
+  fAdd:["Add expense","記一筆"], fAmount:["Amount (£)","金額（£）"], fCat:["Category","類別"], fPaid:["Paid by","誰付的"], fSplit:["Split","怎麼分"], fItem:["What was it? (optional)","買了什麼？（選填）"], fDate:["Date","日期"], fSave:["Save","儲存"],
+  fNeedAmt:["Enter an amount first.","請先輸入金額。"], del:["Delete this entry?","刪除這筆記錄？"],
+  cfgTitle:["Sync setup","同步設定"], cfgUrl:["Web app URL","Web app 網址"], cfgPass:["Passcode","通關密語"], cfgMe:["This phone is","這支手機是"], cfgTest:["Test connection","測試連線"], cfgSave:["Save","儲存"],
+  cfgHelp:["One-time setup is explained in SETUP-expense-sync.md. The URL and passcode stay on this phone only.","一次性設定步驟在 SETUP-expense-sync.md。網址和密語只會存在這支手機。"],
+  cfgOk:["✓ Connected —","✓ 已連上 —"], cfgEntries:["entries found","筆記錄"], eAuth:["The passcode doesn't match the one in the script.","密語和腳本裡設定的不一樣。"], eNoPass:["Set a passcode (8+ characters) in the script first.","請先在腳本裡設定密語（至少 8 個字元）。"], eNet:["Can't reach that URL. Check it and your connection.","連不到這個網址，請檢查網址和網路。"],
+});
+
+const spCfg = () => store.get("spend_cfg", {});
+const spPending = () => store.get("spend_pending", []);
+const SP = { rows: [], rate: store.get("spend_rate", DEFAULT_RATE), budget: null, status: "local", err: "", busy: false, at: null, all: false };
+{ const c = store.get("spend_cache", null); if (c) { SP.rows = c.rows || []; SP.rate = c.rate || SP.rate; SP.budget = c.budget ?? null; } }
+const normDate = d => {
+  d = String(d || "");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  const m = /([A-Z][a-z]{2}) (\d{1,2}) (\d{4})/.exec(d);   // Date.toString() style
+  if (m && MONTHS.indexOf(m[1]) >= 0) return `${m[3]}-${String(MONTHS.indexOf(m[1]) + 1).padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+  const t = Date.parse(d); return isNaN(t) ? d : new Date(t).toISOString().slice(0, 10);
+};
+const spRows = () => {
+  const have = new Set(SP.rows.map(r => r.id));
+  const all = [...SP.rows, ...spPending().filter(p => !have.has(p.id)).map(p => ({ ...p, pending: true }))].map(r => ({ ...r, date: normDate(r.date) }));
+  return all.map((r, i) => ({ r, i })).sort((a, b) => (b.r.date || "").localeCompare(a.r.date || "") || b.i - a.i).map(x => x.r);
+};
+function spCompute(rows){
+  const t = { total: 0, paid: { Jason: 0, Vita: 0 }, share: { Jason: 0, Vita: 0 }, byCat: {} };
+  rows.forEach(r => {
+    const a = Number(r.amount) || 0; t.total += a;
+    if (t.paid[r.paidBy] !== undefined) t.paid[r.paidBy] += a;
+    if (r.split === "Split 50/50") { t.share.Jason += a / 2; t.share.Vita += a / 2; }
+    else if (r.split === "Jason only") t.share.Jason += a;
+    else if (r.split === "Vita only") t.share.Vita += a;
+    const k = catBy(r.category).k; t.byCat[k] = (t.byCat[k] || 0) + a;
+  });
+  t.net = t.paid.Jason - t.share.Jason;
+  return t;
+}
+async function spApi(action, payload, cfg){
+  const c = cfg || spCfg();
+  if (!c.url || !c.pass) throw new Error("nosetup");
+  let res;
+  if (action === "list") res = await fetch(c.url + (c.url.includes("?") ? "&" : "?") + "action=list&token=" + encodeURIComponent(c.pass));
+  else res = await fetch(c.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ token: c.pass, action, ...payload }) });
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || "failed");
+  return j;
+}
+async function spSync(){
+  if (SP.busy) return;
+  const c = spCfg();
+  if (!c.url || !c.pass) { SP.status = "local"; renderSpend(); return; }
+  SP.busy = true; SP.status = "syncing"; renderSpend();
+  try {
+    for (const e of [...spPending()]) { await spApi("add", { entry: e }); store.set("spend_pending", spPending().filter(x => x.id !== e.id)); }
+    const j = await spApi("list");
+    SP.rows = j.rows || []; SP.rate = j.rate || DEFAULT_RATE; SP.budget = j.budget ?? null; SP.at = new Date();
+    store.set("spend_cache", { rows: SP.rows, rate: SP.rate, budget: SP.budget });
+    SP.status = "ok"; SP.err = "";
+  } catch (err) { SP.status = "error"; SP.err = String(err.message || err); }
+  SP.busy = false; renderSpend();
+}
+function spStatusHTML(){
+  const n = spPending().length;
+  const c = spCfg();
+  let cls = "ok", txt;
+  if (!c.url || !c.pass) { cls = "off"; txt = `⚙︎ ${Ti(U.stLocal)}${n ? ` · ⏳ ${n}` : ""}`; }
+  else if (SP.status === "syncing") { cls = "wait"; txt = `↻ ${Ti(U.stSyncing)}`; }
+  else if (SP.status === "error") { cls = "bad"; txt = `⚠︎ ${Ti(U.stErr)}${n ? ` · ⏳ ${n} ${Ti(U.stWait)}` : ""}`; }
+  else { txt = `✓ ${Ti(U.stOk)}${SP.at ? " " + SP.at.toTimeString().slice(0, 5) : ""}${n ? ` · ⏳ ${n} ${Ti(U.stWait)}` : ""}`; if (n) cls = "wait"; }
+  return `<span class="sp-pill ${cls}">${txt}</span>`;
+}
+function renderSpend(){
+  const el = document.getElementById("spend"); if (!el) return;
+  const rows = spRows(), t = spCompute(rows), r = SP.rate;
+  const owe = Math.abs(t.net) < 0.005 ? `<b>${Ti(U.allSquare)}</b>` :
+    t.net > 0 ? `<b>Vita</b> ${Ti(U.owes)} <b>Jason</b> ${gbp(t.net)} <span class="muted">(≈ ${cadStr(t.net, r)})</span>` :
+                `<b>Jason</b> ${Ti(U.owes)} <b>Vita</b> ${gbp(-t.net)} <span class="muted">(≈ ${cadStr(-t.net, r)})</span>`;
+  const maxCat = Math.max(0.01, ...Object.values(t.byCat));
+  const cats = CATS_X.filter(c => t.byCat[c.k]).map(c => `
+      <div class="sp-cat"><div class="sp-cat-h"><span>${c.icon} ${Ti(c.n)}</span><span>${gbp(t.byCat[c.k])} <span class="muted">${cadStr(t.byCat[c.k], r)}</span></span></div>
+      <div class="progress"><i style="width:${Math.round(t.byCat[c.k] / maxCat * 100)}%;background:var(--c1)"></i></div></div>`).join("");
+  const shown = SP.all ? rows : rows.slice(0, 8);
+  const list = shown.map(x => {
+    const c = catBy(x.category), ask = SP.confirmDel === x.id;
+    return `<li class="sp-row"><span class="sp-ico">${c.icon}</span>
+      <div class="sp-main" data-edit="${esc(x.id)}" role="button" tabindex="0"><b>${x.item ? esc(x.item) : Ti(c.n)}</b><small>${fmtD(x.date)} · ${esc(x.paidBy)} ${Ti(U.paid)} · ${Ti(splitName(x.split))}${x.pending ? " · ⏳" : ""}</small></div>
+      <div class="sp-amt" data-edit="${esc(x.id)}"><b>${gbp(x.amount)}</b><small>${cadStr(x.amount, r)}</small></div>
+      ${ask ? "" : `<button class="sp-del" data-del="${esc(x.id)}" aria-label="Delete">🗑</button>`}
+      ${ask ? `<div class="sp-ask"><span>${Ti(U.delQ)}</span><button class="btn" data-del-no>${Ti(U.no)}</button><button class="btn main" data-del-yes="${esc(x.id)}">${Ti(U.yes)}</button></div>` : ""}</li>`;
+  }).join("");
+  const budget = SP.budget ? `<div class="sp-budget"><div class="muted">${cadStr(t.total, r)} / C$${Number(SP.budget).toFixed(0)} · ${Ti(U.budgetLeft)} <b>C$${(SP.budget - Math.round(t.total * r * 100) / 100).toFixed(2)}</b></div><div class="progress"><i style="width:${Math.min(100, t.total * r / SP.budget * 100)}%"></i></div></div>` : "";
+  el.innerHTML = `
+    <h2>💷 ${T(U.spTitle)}</h2>
+    <div class="sp-top">${spStatusHTML()}<span class="sp-tools"><button class="sp-link" data-sp-sync>${Ti(U.syncNow)}</button><button class="sp-link" data-sp-cfg>${Ti(U.settings)}</button></span></div>
+    <div class="card sp-total">
+      <div class="muted">${Ti(U.total)}</div>
+      <div class="sp-big">${gbp(t.total)}</div>
+      <div class="sp-sub">≈ ${cadStr(t.total, r)}</div>
+      ${budget}
+      <div class="sp-owe">${owe}</div>
+      <div class="sp-people"><span>Jason ${Ti(U.paid)} <b>${gbp(t.paid.Jason)}</b> · ${Ti(U.ownShare)} ${gbp(t.share.Jason)}</span><span>Vita ${Ti(U.paid)} <b>${gbp(t.paid.Vita)}</b> · ${Ti(U.ownShare)} ${gbp(t.share.Vita)}</span></div>
+      <label class="sp-rate">${Ti(U.rateLbl)} C$ <input id="sp-rate" type="number" inputmode="decimal" step="0.01" min="0.5" max="5" value="${r}"></label>
+    </div>
+    ${cats ? `<div class="card"><h3 class="sp-h3">${Ti(U.byCat)}</h3>${cats}</div>` : ""}
+    <div class="card"><h3 class="sp-h3">${Ti(U.recent)}</h3>
+      ${rows.length ? `<p class="muted" style="margin:0 0 6px">${Ti(U.rowHint)}</p>` : ""}
+      ${rows.length ? `<ul class="sp-list">${list}</ul>${rows.length > 8 ? `<button class="btn" data-sp-all>${Ti(SP.all ? U.showLess : U.showAll)}${SP.all ? "" : ` (${rows.length})`}</button>` : ""}` : `<p class="muted">${Ti(U.none)}</p>`}
+    </div>
+    <p class="muted">${T(U.spLead)}</p>
+    <div class="btns"><a class="btn" href="${esc(TRIP.expense.url)}" target="_blank" rel="noopener">${Ti(U.openSheet)}</a></div>`;
+}
+
+/* ----- 記一筆 / 同步設定 的底部彈出表單 ----- */
+let FORM = null;
+function openAdd(entry){
+  const c = spCfg(), last = store.get("spend_me", "") || c.me || "Jason", e = entry || null;
+  FORM = { cat: e ? catBy(e.category).k : "food", paid: e && ["Jason", "Vita"].includes(e.paidBy) ? e.paidBy : last, split: e && SPLITS_X.some(x => x[0] === e.split) ? e.split : "Split 50/50", editId: e ? e.id : null, pending: !!(e && e.pending) };
+  const box = document.getElementById("addsheet").querySelector(".sheet-in");
+  box.innerHTML = `<button class="sheet-x" data-close-add aria-label="Close">✕</button>
+    <h3 class="f-title">${T(e ? U.fEdit : U.fAdd)}</h3>
+    <label class="f-amt"><span>£</span><input id="f-amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" aria-label="Amount" value="${e ? e.amount : ""}"></label>
+    <div class="f-cad" id="f-cad">≈ ${cadStr(e ? e.amount : 0, SP.rate)}</div>
+    <div class="f-lbl">${Ti(U.fCat)}</div>
+    <div class="chips" id="f-cats">${CATS_X.map(x => `<button type="button" data-cat="${x.k}" class="${x.k === FORM.cat ? "on" : ""}">${x.icon} ${Ti(x.n)}</button>`).join("")}</div>
+    <div class="f-lbl">${Ti(U.fPaid)}</div>
+    <div class="seg" id="f-paid">${["Jason", "Vita"].map(p => `<button type="button" data-paid="${p}" class="${p === FORM.paid ? "on" : ""}">${p}</button>`).join("")}</div>
+    <div class="f-lbl">${Ti(U.fSplit)}</div>
+    <div class="seg" id="f-split">${SPLITS_X.map(([v, n]) => `<button type="button" data-split="${v}" class="${v === FORM.split ? "on" : ""}">${Ti(n)}</button>`).join("")}</div>
+    <input id="f-item" class="f-text" type="text" maxlength="120" placeholder="${esc(Tp(U.fItem))}" aria-label="Item" value="${e ? esc(e.item) : ""}">
+    <label class="f-lbl" for="f-date">${Ti(U.fDate)}</label>
+    <input id="f-date" class="f-text" type="date" value="${e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) ? e.date : nowLocal()}">
+    <p id="f-err" class="f-err" role="alert"></p>
+    <button type="button" class="btn main f-save" id="f-save">${Ti(e ? U.fSaveChanges : U.fSave)}</button>`;
+  showAdd();
+  if (!e) setTimeout(() => { try { document.getElementById("f-amount").focus(); } catch (err) {} }, 60);
+}
+function openCfg(){
+  const c = spCfg(); FORM = null;
+  const me = c.me || store.get("spend_me", "") || "Jason";
+  const box = document.getElementById("addsheet").querySelector(".sheet-in");
+  box.innerHTML = `<button class="sheet-x" data-close-add aria-label="Close">✕</button>
+    <h3 class="f-title">${T(U.cfgTitle)}</h3>
+    <p class="muted">${T(U.cfgHelp)}</p>
+    <div class="f-lbl">${Ti(U.cfgUrl)}</div>
+    <input id="c-url" class="f-text" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(c.url || "")}">
+    <div class="f-lbl">${Ti(U.cfgPass)}</div>
+    <input id="c-pass" class="f-text" type="password" autocomplete="off" value="${esc(c.pass || "")}">
+    <div class="f-lbl">${Ti(U.cfgMe)}</div>
+    <div class="seg" id="c-me">${["Jason", "Vita"].map(p => `<button type="button" data-me="${p}" class="${p === me ? "on" : ""}">${p}</button>`).join("")}</div>
+    <p id="c-msg" class="f-err" role="status"></p>
+    <div class="btns"><button type="button" class="btn" id="c-test">${Ti(U.cfgTest)}</button><button type="button" class="btn main" id="c-save">${Ti(U.cfgSave)}</button></div>`;
+  showAdd();
+}
+const showAdd = () => { document.getElementById("addsheet").classList.add("on"); document.body.style.overflow = "hidden"; };
+function closeAdd(){ document.getElementById("addsheet").classList.remove("on"); if (!document.getElementById("sheet").classList.contains("on")) document.body.style.overflow = ""; }
+Object.assign(U, {
+  eUrl:["The URL must start with https:// and end with /exec — copy it again.","網址要以 https:// 開頭、/exec 結尾，請重新複製。"],
+  eSignin:["Google answered with a sign-in page, not data. In Apps Script set 'Who has access' to Anyone, then redeploy as a New version.","Google 回的是登入頁而不是資料。請到 Apps Script 把「誰可以存取」設成「任何人」，再部署成新版本。"],
+  eBlocked:["This page was blocked from calling Google. Open the booklet in Safari or Chrome (not inside the Claude, Files, Drive or Mail preview), then try again.","這個頁面被擋住、無法連到 Google。請用 Safari 或 Chrome 開手冊（不要在 Claude、檔案、雲端硬碟或郵件的預覽裡開），再試一次。"],
+});
+const errText = m => /nosetup/.test(m) ? U.eNeedSync : /passcode-not-set/.test(m) ? U.eNoPass : /^auth$|\bauth\b/.test(m) ? U.eAuth :
+  /Unexpected token|JSON|<!DOCTYPE|not valid/i.test(m) ? U.eSignin : /Failed to fetch|NetworkError|Load failed|TypeError|network/i.test(m) ? U.eBlocked : U.eNet;
+async function saveExpense(){
+  const a = parseFloat(document.getElementById("f-amount").value);
+  if (!(a > 0)) { document.getElementById("f-err").innerHTML = T(U.fNeedAmt); return; }
+  const base = {
+    date: document.getElementById("f-date").value || nowLocal(), item: document.getElementById("f-item").value.trim(),
+    category: CATS_X.find(x => x.k === FORM.cat).sheet, amount: Math.round(a * 100) / 100, paidBy: FORM.paid, split: FORM.split,
+  };
+  store.set("spend_me", FORM.paid);
+  if (FORM.editId) {
+    const entry = { id: FORM.editId, ...base };
+    if (FORM.pending) store.set("spend_pending", spPending().map(p => p.id === entry.id ? entry : p));
+    else {
+      const btn = document.getElementById("f-save"); btn.disabled = true;
+      try { await spApi("update", { entry }); }
+      catch (err) { btn.disabled = false; const raw = String(err.message || err); document.getElementById("f-err").innerHTML = T(errText(raw)); return; }
+    }
+    closeAdd(); renderSpend(); spSync(); return;
+  }
+  store.set("spend_pending", [...spPending(), { id: uid(), ...base }]);
+  closeAdd(); renderSpend(); spSync();
+}
+async function spDelete(id){
+  SP.confirmDel = null;
+  if (spPending().some(p => p.id === id)) { store.set("spend_pending", spPending().filter(p => p.id !== id)); renderSpend(); return; }
+  try { await spApi("delete", { id }); } catch (err) { SP.status = "error"; SP.err = String(err.message || err); }
+  await spSync();
+}
+async function spSetRate(v){
+  const r = parseFloat(v); if (!(r >= 0.5 && r <= 5)) { renderSpend(); return; }
+  SP.rate = r; store.set("spend_rate", r);
+  const c = spCfg();
+  if (c.url && c.pass) { try { await spApi("setRate", { rate: r }); } catch (e) {} await spSync(); } else renderSpend();
+}
+
+function renderAll(first){
+  renderNav(); renderHome(); renderPrep(); renderFlights(); renderDays(first); renderSpend(); renderList(); renderStay(); renderFoot();
+  document.title = Tp(TRIP.title);
+}
+
+const qTheme = new URLSearchParams(location.search).get("theme");
+setTheme(FONTS[qTheme] ? qTheme : THEME);
+const qLang = new URLSearchParams(location.search).get("lang");
+if (["both", "en", "zh"].includes(qLang)) LANG = qLang;
+if (SHOW_SWITCHER && !new URLSearchParams(location.search).has("bare")) {
+  const bar = document.createElement("div");
+  bar.className = "switcher";
+  bar.innerHTML = THEMES.map(([t, n]) => `<button data-t="${t}">${n}</button>`).join("");
+  document.body.appendChild(bar);
+  setTheme(document.documentElement.dataset.theme);
+  document.body.style.paddingBottom = "70px";
+}
+// 景點故事：在卡片上左右滑可以換到同一天的上一個／下一個景點
+(() => {
+  let x0 = null, y0 = 0;
+  document.addEventListener("touchstart", e => { if (e.target.closest(".story")) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+  document.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const btns = document.querySelectorAll(".story-nav .btn"), b = dx < 0 ? [...btns].find(x => x.textContent.endsWith("→")) : [...btns].find(x => x.textContent.startsWith("←"));
+    if (b) b.click();
+  }, { passive: true });
+})();
+renderAll(true); watchNav();
+spSync();
+window.addEventListener("online", () => spSync());
+document.addEventListener("visibilitychange", () => { if (!document.hidden) spSync(); });
+setInterval(() => { if (!document.hidden) spSync(); }, 45000);
+</script>
+</body>
+</html>
